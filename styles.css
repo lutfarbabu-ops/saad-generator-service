@@ -36,3 +36,27 @@ body{background:radial-gradient(ellipse at 88% 0%,#fff9e9 0,transparent 34%),lin
 .nav-link.active .nav-count{background:#ffffff20;color:#78B1FA}
 .page-heading h1{display:inline-block;width:max-content;max-width:100%;padding:7px 12px;border:1px solid #2a4767;border-radius:9px;background:linear-gradient(130deg,#142237,#243c57);color:#E1F7BC;box-shadow:0 6px 16px rgba(18,33,54,.14)}
 
+
+/* Soft light-green page surfaces */
+:root{--line:#d8e8d5;--paper:#f7fcf5}
+body{background:radial-gradient(ellipse at 88% 0%,#fbffed 0,transparent 36%),linear-gradient(135deg,#eaf6e9,#f1f8e9 58%,#e6f2e5)}
+.main-area{background:linear-gradient(145deg,#eef8ec,#eaf5e8)}
+.topbar{background:#f8fff7ed;border-bottom-color:#d7e8d3}
+.stat-card,.panel,.table-panel,.settings-card{background:#f9fff7;border-color:#d7e7d4}
+.panel-head{background:#f6fcf3;border-bottom-color:#e1eddd}
+.data-table th{background:#edf7e9;color:#71866e}
+.data-table td{border-top-color:#e4eee0}
+.data-table tr:hover td{background:#eff8e8}
+.quick-card{background:linear-gradient(145deg,#fbfff9,#f0f8ed);border-color:#dce9d9}
+.quick-card:hover{background:#f2faee;border-color:#bfd6b8}
+.stock-alert{background:#f3f8df;border-color:#dce9bd}
+.input,.select,.field input,.field select,.field textarea,.item-row input{background:#fbfff9;border-color:#d6e5d2}
+.icon-button,.mobile-menu{background:#f8fff7;border-color:#d9e7d5}
+.modal,.modal-head,.modal-foot{background:#fafff8}
+.modal{border-color:#d8e8d5}
+.modal-close{background:#edf6e9}
+.note-box{background:#f0f7e4;color:#65783e}
+.summary-chip{background:#f8fff7;border-color:#d9e7d5}
+.invoice-preview{background:#fff;border-color:#dbe8d8}
+
+
