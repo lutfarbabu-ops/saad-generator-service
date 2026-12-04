@@ -1,6 +1,6 @@
 # SAAD ENGINEERING Service Desk
 
-জেনারেটর সার্ভিস কোম্পানির customer, generator, service job, spare parts এবং invoice রেকর্ড রাখার browser-based সফটওয়্যার।
+SAAD ENGINEERING-এর Main Department-এ quotation, invoice, delivery challan, purchase / stock in এবং stock report আছে। Service Desk-এ customer, generator, service job ও spare parts পরিচালনা করা যায়।
 
 ## ব্যবহার
 
@@ -9,6 +9,10 @@
 - `Service jobs`-এ breakdown বা maintenance call নথিভুক্ত করুন এবং status/technician আপডেট করুন।
 - `Parts & stock`-এ spare part-এর quantity ও minimum level রাখুন।
 - `Invoices` থেকে service, labour, parts ও discount দিয়ে invoice বানিয়ে print করুন।
+- `Quotation` তৈরি, status update, print অথবা invoice-এ convert করুন।
+- `Delivery Challan` দিয়ে customer delivery নথিভুক্ত ও print করুন।
+- `Purchase (Stock In)`-এ supplier থেকে পাওয়া item যোগ করুন; এতে parts stock নিজে থেকে বাড়বে।
+- `Stock Report`-এ বর্তমান quantity, stock value ও restock প্রয়োজন দেখুন।
 - `Settings & backup` থেকে JSON backup download বা restore করুন।
 
 ## Online database setup (Supabase)

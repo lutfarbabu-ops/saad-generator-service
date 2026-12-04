@@ -60,3 +60,10 @@ body{background:radial-gradient(ellipse at 88% 0%,#fbffed 0,transparent 36%),lin
 .invoice-preview{background:#fff;border-color:#dbe8d8}
 
 
+/* Main Department navigation */
+.sidebar{overflow-y:auto}
+.service-nav-label{margin-top:18px}
+.main-doc-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1050px){.main-doc-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.main-doc-stats{grid-template-columns:1fr}}
+
