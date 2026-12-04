@@ -4,6 +4,10 @@
   const blankData = () => ({ customers: [], generators: [], jobs: [], parts: [], invoices: [], company: { name: "SAAD ENGINEERING", phone: "", address: "", currency: "BDT" } });
   let data;
   try { data = { ...blankData(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { data = blankData(); }
+  const cloudConfig = window.SAAD_SUPABASE_CONFIG || {};
+  const cloudConfigured = Boolean(cloudConfig.url && cloudConfig.publishableKey);
+  const cloudClientId = `tab-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  let cloudClient = null, cloudUser = null, cloudRevision = 0, cloudReady = false, cloudDirty = false, cloudSaving = false, cloudSaveTimer = null, cloudChannel = null, cloudActivating = false, authMode = "signin";
   let currentPage = "dashboard";
   let globalFilter = "";
   const pageContent = document.getElementById("page-content");
@@ -18,7 +22,53 @@
   const generatorLabel = (value) => { const g = byId(data.generators, value); return g ? `${g.brand} ${g.model || ""}`.trim() : "Generator not linked"; };
   const statusLabel = { open: "Open", progress: "In progress", waiting: "Waiting for parts", done: "Completed", cancelled: "Cancelled", unpaid: "Unpaid", paid: "Paid" };
   const statusClass = (value) => ({ open: "open", progress: "progress", waiting: "waiting", done: "done", cancelled: "cancelled", unpaid: "unpaid", paid: "paid" })[value] || "open";
-  function persist() { localStorage.setItem(KEY, JSON.stringify(data)); }
+  function saveLocal() { localStorage.setItem(KEY, JSON.stringify(data)); }
+  function setCloudStatus(message, state = "offline") { const ids=["cloud-sync-label","cloud-status-settings"]; ids.forEach((key)=>{const node=document.getElementById(key);if(node){node.textContent=message;node.className=state==="online"?"inline-status cloud-status-online":state==="error"?"inline-status cloud-auth-status error":"inline-status cloud-status-offline";}}); }
+  function persist() { saveLocal(); if(cloudReady){cloudDirty=true;clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(saveCloudState,500);setCloudStatus("● Changes saved · syncing…");} }
+  function authMessage(message, error = false) { const node=document.getElementById("cloud-auth-status");if(node){node.textContent=message;node.classList.toggle("error",error);} }
+  function showCloudGate(message = "") { document.getElementById("app-shell").classList.add("cloud-locked");document.getElementById("cloud-gate").hidden=false;if(message)authMessage(message); }
+  function hideCloudGate() { document.getElementById("app-shell").classList.remove("cloud-locked");document.getElementById("cloud-gate").hidden=true; }
+  function normalizeData(value) { return { ...blankData(), ...(value && typeof value === "object" ? value : {}) }; }
+  async function readCloudRow() { const {data:row,error}=await cloudClient.from("saad_company_state").select("payload,revision,updated_by").eq("owner_id",cloudUser.id).maybeSingle();if(error)throw error;return row; }
+  function applyCloudRow(row) { data=normalizeData(row.payload);cloudRevision=Number(row.revision)||1;cloudDirty=false;saveLocal();render();setCloudStatus(`● Online database synced · ${cloudUser.email||"company account"}`,"online"); }
+  async function activateCloudUser(user) {
+    if(cloudActivating||!user||!cloudClient)return;cloudActivating=true;cloudUser=user;showCloudGate("Connecting to company database…");
+    try {
+      let row=await readCloudRow();
+      if(!row){const {data:created,error}=await cloudClient.from("saad_company_state").insert({owner_id:user.id,payload:normalizeData(data),revision:1,updated_by:cloudClientId}).select("payload,revision,updated_by").single();if(error&&error.code!=="23505")throw error;row=created||await readCloudRow();}
+      if(!row)throw new Error("Could not create or load the company record.");
+      cloudReady=true;applyCloudRow(row);hideCloudGate();render();
+      if(cloudChannel)await cloudClient.removeChannel(cloudChannel);
+      cloudChannel=cloudClient.channel(`saad-company-${user.id}`).on("postgres_changes",{event:"UPDATE",schema:"public",table:"saad_company_state",filter:`owner_id=eq.${user.id}`},(event)=>{
+        const incoming=event.new;if(!incoming||incoming.updated_by===cloudClientId)return;
+        if(cloudDirty||cloudSaving){if(window.confirm("অন্য device-এ data পরিবর্তন হয়েছে। OK চাপলে ওই data এখানে load হবে; Cancel চাপলে এই device-এর data cloud-এ রাখা হবে.")){applyCloudRow(incoming);notify("Online data loaded");}else{cloudRevision=Number(incoming.revision)||cloudRevision;cloudDirty=true;clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(saveCloudState,500);}}
+        else{applyCloudRow(incoming);notify("অন্য device-এর update পাওয়া গেছে");}
+      }).subscribe((state)=>{if(state==="CHANNEL_ERROR"||state==="TIMED_OUT")setCloudStatus("● Database connected · live updates reconnecting","error");});
+    } catch(error) { cloudReady=false;setCloudStatus("● Database connection needs attention","error");showCloudGate(`Database error: ${error.message||"check project setup and SQL policy"}`); }
+    finally { cloudActivating=false; }
+  }
+  async function saveCloudState() {
+    if(!cloudReady||!cloudUser||!cloudDirty)return;if(cloudSaving){return;}cloudSaving=true;
+    const snapshot=JSON.stringify(data),expectedRevision=cloudRevision;
+    try {
+      const {data:row,error}=await cloudClient.from("saad_company_state").update({payload:JSON.parse(snapshot),revision:expectedRevision+1,updated_by:cloudClientId,updated_at:new Date().toISOString()}).eq("owner_id",cloudUser.id).eq("revision",expectedRevision).select("revision").maybeSingle();
+      if(error)throw error;
+      if(!row){const remote=await readCloudRow();if(remote){cloudRevision=Number(remote.revision)||cloudRevision;if(window.confirm("Cloud data অন্য device-এ আগে update হয়েছে। OK চাপলে cloud-এর data load হবে; Cancel চাপলে আপনার এই device-এর data cloud-এ save হবে.")){applyCloudRow(remote);notify("Cloud data loaded; local changes replaced");}else{cloudDirty=true;cloudSaveTimer=setTimeout(saveCloudState,400);} }return;}
+      cloudRevision=Number(row.revision)||expectedRevision+1;cloudDirty=JSON.stringify(data)!==snapshot;setCloudStatus(cloudDirty?"● New changes · syncing…":"● Online database synced","online");if(cloudDirty)cloudSaveTimer=setTimeout(saveCloudState,500);
+    } catch(error) { cloudDirty=true;setCloudStatus("● Offline · changes kept on this device","error"); }
+    finally { cloudSaving=false; }
+  }
+  async function initializeCloud() {
+    if(!cloudConfigured){setCloudStatus("● Browser-only storage · database setup required");return;}
+    showCloudGate("Sign in with the same company account on every device.");
+    if(!window.supabase?.createClient){authMessage("Supabase client could not load. Check internet and reload.",true);return;}
+    cloudClient=window.supabase.createClient(cloudConfig.url,cloudConfig.publishableKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+    cloudClient.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(session?.user&&(!cloudUser||cloudUser.id!==session.user.id||!cloudReady))activateCloudUser(session.user);else if(event==="SIGNED_OUT"){cloudReady=false;cloudUser=null;showCloudGate("Sign in with the same company account on every device.");}},0);});
+    const {data:{session},error}=await cloudClient.auth.getSession();if(error){authMessage(error.message,true);return;}if(session?.user)await activateCloudUser(session.user);
+  }
+  document.getElementById("cloud-auth-form").addEventListener("submit",async(event)=>{event.preventDefault();if(!cloudClient){authMessage("Cloud project is not configured yet.",true);return;}const email=document.getElementById("cloud-email").value.trim(),password=document.getElementById("cloud-password").value,submit=document.getElementById("cloud-submit");submit.disabled=true;authMessage(authMode==="signup"?"Creating company account…":"Signing in…");try{const result=authMode==="signup"?await cloudClient.auth.signUp({email,password,options:{emailRedirectTo:location.href}}):await cloudClient.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(authMode==="signup"&&!result.data.session)authMessage("Account created. Email confirmation link খুলে verify করুন, তারপর এখানে sign in করুন.");else if(result.data.session)await activateCloudUser(result.data.session.user);else authMessage("Request complete. Check your email.");}catch(error){authMessage(error.message||"Sign in failed.",true);}finally{submit.disabled=false;}});
+  document.getElementById("cloud-mode-toggle").addEventListener("click",()=>{authMode=authMode==="signin"?"signup":"signin";document.getElementById("cloud-auth-title").textContent=authMode==="signup"?"Create company account":"SAAD ENGINEERING";document.getElementById("cloud-submit").textContent=authMode==="signup"?"Create account":"Sign in";document.getElementById("cloud-mode-toggle").textContent=authMode==="signup"?"আগে account আছে? Sign in করুন":"প্রথমবার? Company account তৈরি করুন";document.getElementById("cloud-password").autocomplete=authMode==="signup"?"new-password":"current-password";authMessage("");});
+  window.addEventListener("online",()=>{if(cloudDirty)saveCloudState();});
   function notify(message) { toast.textContent = message; toast.classList.add("show"); clearTimeout(notify.timer); notify.timer = setTimeout(() => toast.classList.remove("show"), 2400); }
   function nextNumber(kind, list, prefix) { const n = list.length + 1; return `${prefix}-${new Date().getFullYear()}-${String(n).padStart(4, "0")}`; }
   function nav(page) { currentPage = page; document.querySelectorAll(".nav-link[data-page]").forEach((button) => button.classList.toggle("active", button.dataset.page === page)); document.getElementById("crumb-page").textContent = titleMap[page]; document.getElementById("sidebar").classList.remove("open"); render(); }
@@ -86,10 +136,10 @@
       ${rows.length ? `<div class="table-panel"><div class="table-scroll"><table class="data-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Service job</th><th>Date</th><th>Amount</th><th>Payment</th><th>Actions</th></tr></thead><tbody>${rows.map((invoice) => `<tr><td><div class="cell-title">${esc(invoice.number)}</div><div class="cell-sub">${esc(invoice.description || "Service charge")}</div></td><td>${esc(invoice.customerName)}</td><td>${esc(invoice.jobNumber || "—")}</td><td>${esc(invoice.date || "—")}</td><td><strong>${money(invoice.amount)}</strong></td><td>${badge(invoice.status)}</td><td class="row-actions"><button class="row-button" data-action="print-invoice" data-id="${invoice.id}">Print</button><button class="row-button" data-action="toggle-paid" data-id="${invoice.id}">${invoice.status==="paid"?"Unpay":"Mark paid"}</button></td></tr>`).join("")}</tbody></table></div></div>` : noRows("এখনো কোনো invoice তৈরি হয়নি.", button("＋ Create invoice", "new-invoice", "primary"))}`;
   }
   function renderSettings() {
-    return `${pageHead("Settings & backup", "Company details, local data backup, and restore tools.")}
+    return `${pageHead("Settings & backup", "Company details, cloud sync, and backup tools.")}
       <div class="settings-grid"><section class="settings-card"><div class="brand-large"><img src="./assets/saad-engineering-logo-transparent.png" alt="SAAD ENGINEERING logo"><div><h2>SAAD ENGINEERING</h2><p>Generator · Transformer · Compressor · Automation · Service & Spare Parts</p></div></div><div class="section-title">Company details</div><form id="company-form"><div class="field"><label for="company-phone">Phone</label><input id="company-phone" name="phone" value="${esc(data.company.phone)}" placeholder="Company phone number"></div><div class="field"><label for="company-address">Address</label><textarea id="company-address" name="address" placeholder="Company address">${esc(data.company.address)}</textarea></div><button class="button primary" type="submit">Save company details</button></form></section>
-      <section class="settings-card"><h2>Backup & restore</h2><p>Service records এই browser-এ থাকে। নিয়মিত JSON backup download করে নিরাপদে রাখুন; অন্য computer-এ restore করলে সেখানেও records পাওয়া যাবে.</p><div class="heading-actions">${button("⇩ Download backup", "export-data", "primary")}<button class="button" data-action="import-data">Upload backup</button><input type="file" id="backup-file" class="file-input" accept="application/json,.json"></div><div style="margin-top:18px" class="note-box">Privacy: this version stores records in this browser only. It does not sync users or devices.</div><button class="button danger" data-action="reset-data">Clear all local data</button></section>
-      <section class="settings-card"><h2>Service desk snapshot</h2><p>${data.customers.length} customers · ${data.generators.length} generators · ${data.jobs.length} service jobs · ${data.parts.length} stock items · ${data.invoices.length} invoices.</p><div class="inline-status">● Browser storage active</div></section>
+      <section class="settings-card"><h2>Cloud database & backup</h2><p>Signed-in company account-এর data অনলাইনে থাকে। সব device-এ একই account দিয়ে sign in করুন। JSON backup-ও রাখুন.</p><div class="heading-actions">${button("⇩ Download backup", "export-data", "primary")}<button class="button" data-action="import-data">Upload backup</button><input type="file" id="backup-file" class="file-input" accept="application/json,.json"></div><div style="margin-top:18px" id="cloud-status-settings" class="note-box">${cloudConfigured?"Cloud database configured · sign in required":"Cloud database connection is not configured yet"}</div>${cloudConfigured?'<button class="button" data-action="cloud-signout">Sign out</button> ':""}<button class="button danger" data-action="reset-data">Clear all service records</button></section>
+      <section class="settings-card"><h2>Service desk snapshot</h2><p>${data.customers.length} customers · ${data.generators.length} generators · ${data.jobs.length} service jobs · ${data.parts.length} stock items · ${data.invoices.length} invoices.</p><div class="inline-status" id="cloud-sync-label">${cloudReady?"● Online database synced":"● Browser-only storage · setup required"}</div></section>
       <section class="settings-card"><h2>About this software</h2><p>SAAD ENGINEERING Generator Service Desk helps track generator breakdowns, maintenance, service parts, and billing.</p><p class="cell-sub">Company logo and business name are used in the workspace and print invoice.</p></section></div>`;
   }
   function selectOptions(list, selected, labelField) { return `<option value="">Choose...</option>${list.map((item) => `<option value="${item.id}" ${item.id===selected?"selected":""}>${esc(item[labelField])}</option>`).join("")}`; }
@@ -123,7 +173,8 @@
     if(action==="stock-in"){const item=byId(data.parts,record);const amount=prompt(`Stock in quantity for ${item.name}`,"1");if(amount!==null&&!Number.isNaN(Number(amount))){item.qty=Number(item.qty||0)+Number(amount);persist();render();notify("Stock updated");}}
     if(action==="toggle-paid"){const item=byId(data.invoices,record);item.status=item.status==="paid"?"unpaid":"paid";persist();render();notify(`Invoice marked ${item.status}`);}
     if(action==="print-invoice")printInvoice(byId(data.invoices,record));if(action==="export-data")downloadBackup();if(action==="import-data")document.getElementById("backup-file")?.click();
-    if(action==="reset-data"&&confirm("Clear all SAAD ENGINEERING records from this browser? Download a backup first if needed.")){data=blankData();persist();render();notify("Local records cleared");}
+    if(action==="reset-data"&&confirm("Clear all SAAD ENGINEERING records from the company database? Download a backup first if needed.")){data=blankData();persist();render();notify("Company records cleared");}
+    if(action==="cloud-signout"){cloudClient?.auth.signOut();}
     if(action==="close-modal"&&event.target.closest(".modal-backdrop"))modalRoot.innerHTML="";if(action==="do-print")window.print();
   });
   document.addEventListener("submit",(event)=>{if(event.target.id==="company-form"){event.preventDefault();const values=formData(event.target);data.company.phone=values.phone||"";data.company.address=values.address||"";persist();notify("Company details saved");render();}});
@@ -133,4 +184,5 @@
   document.getElementById("export-quick").addEventListener("click",downloadBackup);document.getElementById("mobile-menu").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
   document.addEventListener("keydown",(event)=>{if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="k"){event.preventDefault();document.getElementById("global-search").focus();}if(event.key==="Escape")modalRoot.innerHTML="";});
   render();
+  initializeCloud();
 })();

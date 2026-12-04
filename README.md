@@ -11,4 +11,13 @@
 - `Invoices` থেকে service, labour, parts ও discount দিয়ে invoice বানিয়ে print করুন।
 - `Settings & backup` থেকে JSON backup download বা restore করুন।
 
-এই সংস্করণে রেকর্ড এই browser-এর local storage-এ থাকে। আলাদা computer বা staff-এর সঙ্গে স্বয়ংক্রিয় data sync নেই; নিয়মিত backup রাখুন।
+## Online database setup (Supabase)
+
+Online sync চালু করতে একটি free Supabase project দরকার:
+
+1. Supabase project-এর SQL Editor-এ `supabase-setup.sql` একবার run করুন। এতে authenticated account-প্রতি private data row এবং Row Level Security তৈরি হয়।
+2. Supabase project URL ও **publishable key** `supabase-config.js`-এ বসান। `service_role` বা secret key কখনো browser code-এ দেবেন না।
+3. GitHub Pages update হলে প্রথম device-এ company email/password দিয়ে account তৈরি করুন। Email confirmation চালু থাকলে confirmation link-এ ফিরতে `https://lutfarbabu-ops.github.io/**` Supabase Auth-এর Redirect URLs-এ যোগ করুন।
+4. সব device-এ একই company account দিয়ে sign in করুন। এভাবে service desk data online থাকবে এবং live updates অন্য device-এ আসবে।
+
+Supabase Free plan $0, তবে এক সপ্তাহ inactivity হলে project pause হতে পারে এবং automatic database backups Free plan-এ নেই। নিয়মিত JSON backup রাখুন। এই project তৈরি ও configuration সম্পন্ন না করা পর্যন্ত app আগের মতো browser-local storage-এ চলবে।

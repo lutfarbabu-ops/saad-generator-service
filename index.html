@@ -9,7 +9,20 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="app-shell">
+    <section class="cloud-gate" id="cloud-gate" hidden>
+      <form class="cloud-auth-card" id="cloud-auth-form">
+        <img src="./assets/saad-engineering-logo-transparent.png" alt="SAAD ENGINEERING logo" />
+        <div class="eyebrow">SECURE COMPANY DATABASE</div>
+        <h1 id="cloud-auth-title">SAAD ENGINEERING</h1>
+        <p class="cloud-auth-copy">একই company account দিয়ে sign in করলে সব device-এ একই service record দেখা যাবে।</p>
+        <label class="field"><span>Email</span><input type="email" id="cloud-email" autocomplete="username" required placeholder="company email" /></label>
+        <label class="field"><span>Password</span><input type="password" id="cloud-password" autocomplete="current-password" minlength="8" required placeholder="কমপক্ষে ৮ অক্ষর" /></label>
+        <button class="button primary cloud-submit" id="cloud-submit" type="submit">Sign in</button>
+        <button class="cloud-mode-toggle" id="cloud-mode-toggle" type="button">প্রথমবার? Company account তৈরি করুন</button>
+        <div class="cloud-auth-status" id="cloud-auth-status" role="status"></div>
+      </form>
+    </section>
+    <div class="app-shell" id="app-shell">
       <aside class="sidebar" id="sidebar">
         <a class="brand" href="#dashboard" aria-label="SAAD ENGINEERING home">
           <img src="./assets/saad-engineering-logo-transparent.png" alt="SAAD ENGINEERING logo" />
@@ -26,7 +39,7 @@
         </nav>
         <div class="sidebar-bottom">
           <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>Settings & backup</button>
-          <div class="local-note"><span class="local-dot"></span><span>এই browser-এ সংরক্ষিত</span></div>
+          <div class="local-note"><span class="local-dot"></span><span id="cloud-sync-label">এই browser-এ সংরক্ষিত</span></div>
           <div class="sidebar-foot">SAAD ENGINEERING<br /><span>Generator · Transformer · Compressor</span></div>
         </div>
       </aside>
@@ -46,6 +59,8 @@
     </div>
     <div id="modal-root"></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase-config.js"></script>
     <script src="./app.js" defer></script>
   </body>
 </html>
