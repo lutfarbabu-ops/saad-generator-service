@@ -34,9 +34,11 @@ jobs:
           cp -R assets dist/
           touch dist/.nojekyll
       - name: Upload site artifact
+        if: github.run_attempt == 1
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
