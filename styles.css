@@ -111,4 +111,17 @@ body{background:radial-gradient(ellipse at 88% 0%,#fbffed 0,transparent 36%),lin
 @media(max-width:1050px){.main-doc-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.main-doc-stats{grid-template-columns:1fr}}
 
+/* Purchase header fields stacked above a fully bordered item grid. */
+.purchase-document-grid{grid-template-columns:minmax(0,1fr);gap:0}
+.purchase-document-grid .field{margin-bottom:10px}
+.purchase-item-table{border-collapse:collapse;border-spacing:0}
+.purchase-item-table th,.purchase-item-table td{border:1px solid #b9d0b4}
+.purchase-item-table tbody.item-rows{display:table-row-group;overflow:visible;padding:0}
+.purchase-item-table tfoot td{border:1px solid #b9d0b4}
+
+/* User requested a green page background. */
+body{background:#dcefd9}
+.main-area{background:linear-gradient(145deg,#e5f4e1 0%,#d6ebd2 100%)}
+.page-wrap{background:transparent}
+
 
