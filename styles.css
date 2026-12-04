@@ -20,3 +20,10 @@ body{background:radial-gradient(ellipse at 88% 0%,#fff9e9 0,transparent 34%),lin
 @media(max-width:720px){.sidebar{box-shadow:14px 0 42px rgba(9,20,35,.25)}.page-wrap{padding-top:24px}}
 @media print{body{background:#fff}.stat-card,.panel,.table-panel,.settings-card{box-shadow:none}}
 
+/* User-selected navigation and page-title colors. */
+.nav-link{color:#78B1FA}
+.nav-link.active{background:linear-gradient(135deg,#1e3551,#263f5d);color:#78B1FA;border-left:3px solid #e9b93f;padding-left:9px;box-shadow:0 5px 16px rgba(8,20,36,.2)}
+.nav-link.active .nav-count{background:#ffffff20;color:#78B1FA}
+.page-heading h1{display:inline-block;width:max-content;max-width:100%;padding:7px 12px;border:1px solid #2a4767;border-radius:9px;background:linear-gradient(130deg,#142237,#243c57);color:#E1F7BC;box-shadow:0 6px 16px rgba(18,33,54,.14)}
+
+
