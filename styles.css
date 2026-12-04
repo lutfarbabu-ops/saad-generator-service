@@ -119,9 +119,9 @@ body{background:radial-gradient(ellipse at 88% 0%,#fbffed 0,transparent 36%),lin
 .purchase-item-table tbody.item-rows{display:table-row-group;overflow:visible;padding:0}
 .purchase-item-table tfoot td{border:1px solid #b9d0b4}
 
-/* User requested a green page background. */
-body{background:#dcefd9}
-.main-area{background:linear-gradient(145deg,#e5f4e1 0%,#d6ebd2 100%)}
+/* Clear green surface behind the page content. */
+body,.app-shell{background:#c6e4c1}
+.main-area{background:linear-gradient(145deg,#d3ebce 0%,#b9dcb5 100%)}
 .page-wrap{background:transparent}
 
 
