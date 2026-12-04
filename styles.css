@@ -19,6 +19,7 @@ body{background:radial-gradient(ellipse at 88% 0%,#fff9e9 0,transparent 34%),lin
 .brand-large img{background:#fff;padding:5px;border-color:#e3e8ef}.brand-large h2{color:#192b42}.summary-chip{background:#fffefa;border-color:#e4e9ef;color:#718096}.summary-chip strong{color:#20334a}.generator-mark i{background:#e9b93f}
 @media(max-width:720px){.sidebar{box-shadow:14px 0 42px rgba(9,20,35,.25)}.page-wrap{padding-top:24px}}
 @media print{body{background:#fff}.stat-card,.panel,.table-panel,.settings-card{box-shadow:none}}
+.item-editor{min-width:0}.item-grid-head,.item-row{display:grid;grid-template-columns:minmax(155px,2fr) minmax(90px,.9fr) minmax(70px,.7fr) minmax(72px,.7fr) minmax(105px,1fr) 32px 32px;gap:6px;align-items:center;min-width:650px}.item-grid-head{padding:0 2px 7px;color:#77869a;font-size:10px;font-weight:700}.item-rows{display:grid;gap:7px;overflow-x:auto;padding-bottom:5px}.item-row input{min-width:0;height:38px;padding:7px 9px}.item-row .remove-item-row{height:34px;padding:0;border:1px solid #ead7d7;color:#b54747}.add-item-row{margin-top:9px}.items-total-preview{text-align:right;color:#627187;font-size:12px;margin-top:11px}.items-total-preview strong{display:inline-block;margin-left:12px;color:#173653;font-size:15px}.stock-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}.stock-tools .filter-row{flex:1;min-width:min(260px,100%);margin:0}.stock-tools .cell-sub{margin-right:auto}.company-image-upload{width:100%;padding:9px;border:1px dashed #cbd6dc;border-radius:8px;background:#fbfff9;color:#617187;font:12px inherit}.item-row{padding:2px 0}.item-photo-upload{display:none!important}.photo-trigger{width:30px;height:34px;border:1px dashed #cbd6dc;border-radius:7px;display:grid;place-items:center;cursor:pointer;font-size:15px}.photo-trigger.has-photo{background:#eaf7e6;border-color:#9ac78d}.stock-name-cell{display:flex;align-items:center;gap:8px}.stock-thumb{width:32px;height:32px;border:1px solid #e1e7ed;border-radius:5px;object-fit:cover;background:#fff}
 
 .app-shell.cloud-locked{display:none}
 .cloud-gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 80% 10%,#294262,#101a2a 68%);overflow:auto}
@@ -66,4 +67,5 @@ body{background:radial-gradient(ellipse at 88% 0%,#fbffed 0,transparent 36%),lin
 .main-doc-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1050px){.main-doc-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.main-doc-stats{grid-template-columns:1fr}}
+
 

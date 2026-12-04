@@ -1,14 +1,15 @@
 # SAAD ENGINEERING Main Department
 
-SAAD ENGINEERING-এর Main Department সফটওয়্যারে quotation, invoice, delivery challan, purchase / stock in এবং stock report পরিচালনা করুন।
+SAAD ENGINEERING Main Department-এ কোম্পানির নাম, tagline, logo ও header banner সেট করে quotation, invoice, delivery challan, purchase এবং stock পরিচালনা করুন।
 
 ## ব্যবহার
 
-- `Quotation` থেকে customer name দিয়ে quotation তৈরি, status update, print অথবা invoice-এ convert করুন।
-- `Invoice` থেকে customer name, description, amount ও payment status দিয়ে bill তৈরি ও print করুন।
-- `Delivery Challan` দিয়ে customer delivery নথিভুক্ত ও print করুন।
-- `Purchase (Stock In)`-এ item name লিখে supplier purchase নথিভুক্ত করুন; item-এর stock স্বয়ংক্রিয়ভাবে বাড়বে।
-- `Stock Report`-এ বর্তমান quantity, stock value ও restock প্রয়োজন দেখুন।
+- `Settings & backup`-এ কোম্পানির নাম, tagline, address, phone, email, logo ও header banner দিন। Stock cost দেখার password-ও এখান থেকে বদলানো যায়।
+- `Quotation`-এ document reference, date, attention, customer address, subject, intro, একাধিক item, discount ও tax দিন; print বা invoice তৈরি করুন।
+- `Invoice`-এ PO number, গ্রাহক, একাধিক item এবং payment status দিয়ে bill তৈরি ও print করুন। Stock Report থেকে `Invoice-এ নিন` করলে item-এর balance কমে।
+- `Delivery Challan`-এ PO, customer address, challan/order no. ও একাধিক delivery item লিখে print করুন।
+- `Purchase (Stock In)`-এ supplier ও একাধিক product entry দিন; Part No বা নাম মিলে গেলে আগের stock-এ যোগ হবে। পণ্যের ছবিও যোগ করা যায়।
+- `Stock Report`-এ item অনুযায়ী IN, OUT, balance, product photo ও restock অবস্থা দেখুন। `Excel export` CSV ফাইল তৈরি করে, যা Excel-এ খোলা যাবে। ক্রয়মূল্য প্রথমে `1234`; Settings থেকে নিজের password দিন।
 - `Settings & backup` থেকে JSON backup download বা restore করুন।
 
 ## Online database setup (Supabase)
