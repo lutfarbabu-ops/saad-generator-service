@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#151515" />
+    <meta name="description" content="SAAD ENGINEERING generator service management software" />
+    <title>SAAD ENGINEERING · Service Desk</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#dashboard" aria-label="SAAD ENGINEERING home">
+          <img src="./assets/saad-engineering-logo.jpeg" alt="SAAD ENGINEERING logo" />
+          <span class="brand-copy"><strong>SAAD ENGINEERING</strong><small>Generator Service Desk</small></span>
+        </a>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-link active" data-page="dashboard"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-link" data-page="jobs"><span class="nav-icon">⚙</span>Service jobs<span class="nav-count" id="nav-job-count">0</span></button>
+          <button class="nav-link" data-page="customers"><span class="nav-icon">♙</span>Customers</button>
+          <button class="nav-link" data-page="equipment"><span class="nav-icon">▣</span>Generators</button>
+          <button class="nav-link" data-page="parts"><span class="nav-icon">▦</span>Parts & stock</button>
+          <button class="nav-link" data-page="invoices"><span class="nav-icon">▤</span>Invoices</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>Settings & backup</button>
+          <div class="local-note"><span class="local-dot"></span><span>এই browser-এ সংরক্ষিত</span></div>
+          <div class="sidebar-foot">SAAD ENGINEERING<br /><span>Generator · Transformer · Compressor</span></div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+          <div class="crumb"><span>SAAD ENGINEERING</span><b>/</b><strong id="crumb-page">Overview</strong></div>
+          <div class="top-actions">
+            <label class="global-search"><span>⌕</span><input id="global-search" placeholder="Search jobs, customers..." aria-label="Search" /><kbd>⌘ K</kbd></label>
+            <button class="icon-button" id="export-quick" title="Export backup" aria-label="Export backup">⇩</button>
+            <div class="user-badge" title="SAAD ENGINEERING">SE</div>
+          </div>
+        </header>
+        <section class="page-wrap" id="page-content" aria-live="polite"></section>
+      </main>
+    </div>
+    <div id="modal-root"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
