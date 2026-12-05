@@ -112,6 +112,17 @@ body{background:radial-gradient(ellipse at 88% 0%,#fff9e9 0,transparent 34%),lin
 @media(max-width:1180px){.topbar .crumb{display:none}.topbar-company{flex:0 1 215px}.topbar .global-search{flex-basis:190px}}
 @media(max-width:860px){.topbar-company{flex:1 1 190px}.topbar .global-search{flex-basis:170px}.topbar #export-quick{display:none}}
 @media(max-width:720px){.topbar{height:auto;min-height:60px;flex-wrap:wrap;padding:8px 12px;gap:7px}.topbar-company{flex:1;min-width:0}.topbar-company img{width:36px;height:36px}.topbar-company small{max-width:185px}.top-actions{width:100%;flex:none;justify-content:space-between;gap:6px}.topbar .global-search{width:38px;flex:none}.header-user{margin-left:auto;flex-direction:column;align-items:flex-start;gap:4px}.header-user-buttons{padding-left:35px}.user-identity{gap:5px}.user-avatar{width:30px;height:30px}.user-name{max-width:90px}.header-user-buttons .button{height:29px;min-height:29px;padding:4px 7px}.topbar .icon-button{display:none}}
+
+/* One continuous branded header: company details left, user controls right. */
+.sidebar>.nav-label{padding-top:18px}
+.topbar{height:auto;min-height:82px;padding:11px 22px;gap:18px;justify-content:space-between}
+.topbar-company{flex:1 1 auto;min-width:0;max-width:none;overflow:visible;align-items:center}
+.topbar-company img{width:46px;height:46px}
+.topbar-company>span{flex:1 1 auto}
+.topbar-company small{max-width:none;white-space:normal;overflow:visible;text-overflow:clip;font-size:9.5px;line-height:1.25}
+.top-actions{flex:0 0 auto;width:auto;min-width:0;gap:0}
+.header-user{align-items:flex-start}
+@media(max-width:720px){.topbar{height:auto;min-height:0;padding:9px 12px;gap:6px}.topbar-company{flex:1 1 calc(100% - 45px);min-width:0}.topbar-company img{width:38px;height:38px}.topbar-company small{font-size:9px;line-height:1.2}.top-actions{width:100%;flex:1 0 100%;justify-content:flex-end}.header-user{margin-left:auto;flex-direction:column;align-items:flex-start}.header-user-buttons{padding-left:35px}}
 .autocomplete-wrap{position:relative}
 .autocomplete-list{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;max-height:220px;overflow:auto;padding:5px;background:#fff;border:1px solid #d6e5d2;border-radius:9px;box-shadow:0 10px 25px rgba(17,42,29,.16)}
 .autocomplete-list[hidden]{display:none}
