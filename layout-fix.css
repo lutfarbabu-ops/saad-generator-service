@@ -135,3 +135,11 @@
  .purchase-item-table td input{height:27px;min-height:27px;padding:2px;font-size:9px}
 }
 
+
+/* Distinct Purchase toolbar button colors. */
+.purchase-tabs .new-entry{background:#286bc2;border-color:#286bc2;color:#fff;box-shadow:0 3px 8px #286bc226}
+.purchase-tabs .new-entry:hover{background:#205aa7;border-color:#205aa7}
+.purchase-tabs .entry-report{background:#e5f6ed;border-color:#a9ddc1;color:#14734d}
+.purchase-tabs .entry-report:hover{background:#d4efdf;border-color:#86cda7}
+.purchase-search button{background:#e99b18;border-color:#d98a0c;color:#fff;box-shadow:0 3px 8px #e99b1826}
+.purchase-search button:hover{background:#d8870c;border-color:#c77b08}
