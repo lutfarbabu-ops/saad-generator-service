@@ -143,3 +143,20 @@
 .purchase-tabs .entry-report:hover{background:#d4efdf;border-color:#86cda7}
 .purchase-search button{background:#e99b18;border-color:#d98a0c;color:#fff;box-shadow:0 3px 8px #e99b1826}
 .purchase-search button:hover{background:#d8870c;border-color:#c77b08}
+
+.stock-subnav{margin-left:13px;width:calc(100% - 13px);font-size:13px}
+.stock-subnav .nav-icon{font-size:15px;width:18px}
+.customer-record-form{padding:20px;margin-bottom:24px;background:#fbfff8;border:1px solid #d6e7d2;border-radius:14px;box-shadow:0 8px 24px rgba(18,42,28,.06)}
+.customer-record-form .form-grid{gap:8px 16px}
+.customer-record-form .field{min-width:0}
+.customer-record-form .field input{background:#fff;border-color:#d7e5d4}
+.customer-save-row{display:flex;justify-content:flex-end;margin-top:8px}
+.customer-save-row .button.primary{background:#197c5a;border-color:#197c5a;color:#fff}
+.customer-save-row .button.primary:hover{background:#11694a}
+.customer-saved-records h2{font-size:17px;color:#19344d;margin:0 0 12px}
+.customer-document-upload-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
+.customer-upload-button{background:#e9f2ff;border-color:#b9d2f3;color:#255fa2;cursor:pointer}
+.customer-upload-button input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.customer-documents-table{min-width:900px!important}
+.customer-documents-table td{white-space:normal;overflow-wrap:anywhere}
+.customer-suggestions{max-height:190px}
