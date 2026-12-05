@@ -32,3 +32,30 @@ begin
     execute 'alter publication supabase_realtime add table public.saad_company_state';
   end if;
 end $$;
+
+-- Private storage for customer P.O. and supporting files.
+insert into storage.buckets (id, name, public)
+values ('saad-customer-documents', 'saad-customer-documents', false)
+on conflict (id) do update set public = false;
+
+drop policy if exists "SAAD users read their customer documents" on storage.objects;
+create policy "SAAD users read their customer documents"
+  on storage.objects for select to authenticated
+  using (bucket_id = 'saad-customer-documents' and (storage.foldername(name))[1] = auth.uid()::text);
+
+drop policy if exists "SAAD users upload their customer documents" on storage.objects;
+create policy "SAAD users upload their customer documents"
+  on storage.objects for insert to authenticated
+  with check (bucket_id = 'saad-customer-documents' and (storage.foldername(name))[1] = auth.uid()::text);
+
+drop policy if exists "SAAD users update their customer documents" on storage.objects;
+create policy "SAAD users update their customer documents"
+  on storage.objects for update to authenticated
+  using (bucket_id = 'saad-customer-documents' and (storage.foldername(name))[1] = auth.uid()::text)
+  with check (bucket_id = 'saad-customer-documents' and (storage.foldername(name))[1] = auth.uid()::text);
+
+drop policy if exists "SAAD users delete their customer documents" on storage.objects;
+create policy "SAAD users delete their customer documents"
+  on storage.objects for delete to authenticated
+  using (bucket_id = 'saad-customer-documents' and (storage.foldername(name))[1] = auth.uid()::text);
+
