@@ -6,9 +6,11 @@
   padding:8px 22px!important;gap:18px;background:#4F9BF7!important;z-index:20
 }
 .topbar-company{display:flex;align-items:center;flex:1 1 auto;min-width:0;max-width:60%;gap:12px}
-.topbar-company>span{display:flex;flex-direction:column;min-width:0;overflow:visible;gap:2px}
+.topbar-company>span{display:flex;flex-direction:column;min-width:0;overflow:hidden;gap:2px}
 .topbar-company strong{font-size:22px;line-height:1.15;white-space:nowrap;overflow:visible}
-.topbar-company small{display:block;font-size:10px;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip}
+.topbar-company small{display:block;width:max-content;max-width:none;font-size:10px;line-height:1.2;white-space:nowrap;overflow:visible;text-overflow:clip;animation:company-tagline-scroll 34s linear infinite}
+@keyframes company-tagline-scroll{0%,5%{transform:translateX(0)}95%,100%{transform:translateX(-100%)}}
+.topbar-company:hover small{animation-play-state:paused}
 .top-actions{display:flex!important;flex:0 0 auto!important;width:auto!important;margin-left:auto;justify-content:flex-end!important;align-items:center!important}
 .header-user{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end;gap:10px;white-space:nowrap}
 .user-identity{display:flex!important;flex-direction:row!important;align-items:center!important;gap:9px;white-space:nowrap}
