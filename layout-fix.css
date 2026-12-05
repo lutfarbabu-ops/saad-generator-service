@@ -163,3 +163,12 @@
  .purchase-item-table td input{height:27px;min-height:27px;padding:2px;font-size:9px}
 }
 
+
+/* Customer Name: compact two-column field layout. */
+.customer-directory-form{width:min(100%,760px);min-width:0}
+.customer-directory-form .form-grid{grid-template-columns:minmax(0,1fr);gap:8px 0}
+.customer-directory-form .field{display:grid;grid-template-columns:145px minmax(0,1fr);align-items:center;gap:12px;margin:0}
+.customer-directory-form .field label{margin:0}
+.customer-directory-form .autocomplete-wrap{min-width:0}
+.customer-directory-form .field input{width:100%;min-width:0}
+@media(max-width:760px){.customer-directory-form .field{grid-template-columns:minmax(98px,31%) minmax(0,1fr);gap:8px}}
