@@ -25,44 +25,45 @@
       </form>
     </section>
     <div class="app-shell" id="app-shell">
-      <aside class="sidebar" id="sidebar">
-        <nav class="nav-list" aria-label="Main navigation">
-          <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
-          <button class="nav-link" data-page="quotations"><span class="nav-icon">▤</span>Quotation</button>
-          <button class="nav-link" data-page="invoices"><span class="nav-icon">৳</span>Invoice</button>
-          <button class="nav-link" data-page="challans"><span class="nav-icon">🚚</span>Delivery Challan</button>
-          <button class="nav-link" data-page="purchases"><span class="nav-icon">⬡</span>Purchase (Stock In)</button>
-          <button class="nav-link" data-page="stockReport"><span class="nav-icon">▥</span>Stock Report</button>
-        </nav>
-        <div class="sidebar-bottom">
-          <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>Settings & backup</button>
-          <div class="local-note"><span class="local-dot"></span><span id="cloud-sync-label">এই browser-এ সংরক্ষিত</span></div>
-          <div class="sidebar-foot">SAAD ENGINEERING<br /><span>Generator · Transformer · Compressor</span></div>
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="topbar-company">
+          <img id="topbar-company-logo" src="./assets/saad-engineering-logo-transparent.png" alt="SAAD ENGINEERING logo" />
+          <span><strong id="topbar-company-name">SAAD ENGINEERING</strong><small id="topbar-company-address">ALL Kind of Generator, Transformer, Compressor, Automation Inverter/Basic Line Module PLC, HMI, VFD, HT &amp; LT Switchgear, PF Panel, (DB &amp; SDB), Metering Panel, Distribution Panel, BBT, Solar System Sales, Service &amp; Spare Parts Provider.</small></span>
         </div>
-      </aside>
-
-      <main class="main-area">
-        <header class="topbar">
-          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
-          <div class="topbar-company">
-            <img id="topbar-company-logo" src="./assets/saad-engineering-logo-transparent.png" alt="SAAD ENGINEERING logo" />
-            <span><strong id="topbar-company-name">SAAD ENGINEERING</strong><small id="topbar-company-address">ALL Kind of Generator, Transformer, Compressor, Automation Inverter/Basic Line Module PLC, HMI, VFD, HT &amp; LT Switchgear, PF Panel, (DB &amp; SDB), Metering Panel, Distribution Panel, BBT, Solar System Sales, Service &amp; Spare Parts Provider.</small></span>
-          </div>
-          <div class="top-actions">
-            <div class="header-user">
-              <button class="user-identity" id="profile-open" type="button" data-action="open-user-profile" aria-label="Edit user profile">
-                <span class="user-avatar" id="user-avatar">SE</span>
-                <span class="user-name" id="user-name">SAAD USER</span>
-              </button>
-              <div class="header-user-buttons">
-                <button class="button app-install-button" id="app-install" type="button" data-action="install-app">App Install</button>
-                <button class="button logout-button" type="button" data-action="cloud-signout">Logout</button>
-              </div>
+        <div class="top-actions">
+          <div class="header-user">
+            <button class="user-identity" id="profile-open" type="button" data-action="open-user-profile" aria-label="Edit user profile">
+              <span class="user-avatar" id="user-avatar">SE</span>
+              <span class="user-name" id="user-name">SAAD USER</span>
+            </button>
+            <div class="header-user-buttons">
+              <button class="button app-install-button" id="app-install" type="button" data-action="install-app">App Install</button>
+              <button class="button logout-button" type="button" data-action="cloud-signout">Logout</button>
             </div>
           </div>
-        </header>
+        </div>
+      </header>
+      <div class="app-body">
+        <aside class="sidebar" id="sidebar">
+          <nav class="nav-list" aria-label="Main navigation">
+            <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+            <button class="nav-link" data-page="quotations"><span class="nav-icon">▤</span>Quotation</button>
+            <button class="nav-link" data-page="invoices"><span class="nav-icon">৳</span>Invoice</button>
+            <button class="nav-link" data-page="challans"><span class="nav-icon">🚚</span>Delivery Challan</button>
+            <button class="nav-link" data-page="purchases"><span class="nav-icon">⬡</span>Purchase (Stock In)</button>
+            <button class="nav-link" data-page="stockReport"><span class="nav-icon">▥</span>Stock Report</button>
+          </nav>
+          <div class="sidebar-bottom">
+            <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>Settings & backup</button>
+            <div class="local-note"><span class="local-dot"></span><span id="cloud-sync-label">এই browser-এ সংরক্ষিত</span></div>
+            <div class="sidebar-foot">SAAD ENGINEERING<br /><span>Generator · Transformer · Compressor</span></div>
+          </div>
+        </aside>
+        <main class="main-area">
         <section class="page-wrap" id="page-content" aria-live="polite"></section>
-      </main>
+        </main>
+      </div>
     </div>
     <div id="modal-root"></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -71,4 +72,3 @@
     <script src="./app.js" defer></script>
   </body>
 </html>
-
