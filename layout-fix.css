@@ -6,8 +6,9 @@
   padding:8px 22px!important;gap:18px;background:#4F9BF7!important;z-index:20
 }
 .topbar-company{display:flex;align-items:center;flex:1 1 auto;min-width:0;max-width:60%;gap:12px}
-.topbar-company>span{display:flex;flex-direction:column;min-width:0;overflow:hidden}
-.topbar-company strong,.topbar-company small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-company>span{display:flex;flex-direction:column;min-width:0;overflow:visible;gap:2px}
+.topbar-company strong{font-size:22px;line-height:1.15;white-space:nowrap;overflow:visible}
+.topbar-company small{display:block;font-size:10px;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip}
 .top-actions{display:flex!important;flex:0 0 auto!important;width:auto!important;margin-left:auto;justify-content:flex-end!important;align-items:center!important}
 .header-user{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end;gap:10px;white-space:nowrap}
 .user-identity{display:flex!important;flex-direction:row!important;align-items:center!important;gap:9px;white-space:nowrap}
@@ -17,13 +18,13 @@
 .main-area{margin:0!important;min-width:0;min-height:calc(100vh - var(--global-header-height));padding-top:0!important}
 @media(max-width:1050px){.app-body{grid-template-columns:224px minmax(0,1fr)!important}.sidebar{width:224px!important}}
 @media(max-width:720px){
-  :root{--global-header-height:120px}
-  .topbar{height:120px!important;min-height:120px!important;padding:7px 10px!important;gap:3px}
-  .topbar-company{flex:1 1 100%;max-width:100%;height:48px;gap:8px}
-  .topbar-company img{width:36px;height:36px}
-  .topbar-company strong{font-size:12px}
-  .topbar-company small{font-size:9px;line-height:1.1}
-  .top-actions{flex:1 1 100%!important;width:100%!important;max-width:100%;height:54px}
+  :root{--global-header-height:160px}
+  .topbar{height:auto!important;min-height:0!important;padding:8px 10px!important;gap:3px}
+  .topbar-company{flex:1 1 100%;max-width:100%;height:auto;min-height:76px;gap:8px;align-items:flex-start}
+  .topbar-company img{width:36px;height:36px;flex:0 0 36px}
+  .topbar-company strong{font-size:18px;line-height:1.2;white-space:normal}
+  .topbar-company small{font-size:10px;line-height:1.2}
+  .top-actions{flex:1 1 100%!important;width:100%!important;max-width:100%;height:48px}
   .header-user{gap:7px}
   .user-identity{gap:6px}
   .user-avatar{width:32px;height:32px}
@@ -39,7 +40,7 @@
 @media(max-width:720px){
   .topbar{flex-wrap:wrap!important;justify-content:flex-start!important;align-content:center!important}
   .mobile-menu{position:absolute!important;left:9px!important;top:9px!important;width:28px!important;height:28px!important}
-  .topbar-company{flex:0 0 100%!important;max-width:100%!important;padding-left:38px;height:50px}
+  .topbar-company{flex:0 0 100%!important;max-width:100%!important;padding-left:38px;height:auto;min-height:76px}
   .top-actions{flex:0 0 100%!important;width:100%!important;max-width:100%;height:48px;margin:0!important;justify-content:flex-end!important}
   .header-user{width:100%;justify-content:flex-end}
 }
