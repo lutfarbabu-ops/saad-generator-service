@@ -3,7 +3,7 @@
   const today = () => { const d=new Date(),offset=d.getTimezoneOffset()*60000;return new Date(d.getTime()-offset).toISOString().slice(0,10); };
   const blankData = () => ({ customers: [], generators: [], jobs: [], parts: [], invoices: [], quotations: [], deliveryChallans: [], purchases: [], company: { name: "SAAD ENGINEERING", tagline: "Generator · Transformer · Compressor · Automation · Service & Spare Parts", phone: "", email: "", address: "", logoImage: "", headerImage: "", currency: "BDT" } });
   let data;
-  try { data = { ...blankData(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { data = blankData(); }
+  try { data = normalizeData(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { data = blankData(); }
   const cloudConfig = window.SAAD_SUPABASE_CONFIG || {};
   const cloudConfigured = Boolean(cloudConfig.url && cloudConfig.publishableKey);
   const cloudClientId = `tab-${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -36,7 +36,12 @@
   function authMessage(message, error = false) { const node=document.getElementById("cloud-auth-status");if(node){node.textContent=message;node.classList.toggle("error",error);} }
   function showCloudGate(message = "") { document.getElementById("app-shell").classList.add("cloud-locked");document.getElementById("cloud-gate").hidden=false;if(message)authMessage(message); }
   function hideCloudGate() { document.getElementById("app-shell").classList.remove("cloud-locked");document.getElementById("cloud-gate").hidden=true; }
-  function normalizeData(value) { return { ...blankData(), ...(value && typeof value === "object" ? value : {}) }; }
+  function normalizeData(value) {
+    const base=blankData(),source=value&&typeof value==="object"&&!Array.isArray(value)?value:{};
+    const rows=(key)=>Array.isArray(source[key])?source[key].filter(item=>item&&typeof item==="object"&&!Array.isArray(item)):[];
+    const company=source.company&&typeof source.company==="object"&&!Array.isArray(source.company)?source.company:{};
+    return {...base,...source,customers:rows("customers"),generators:rows("generators"),jobs:rows("jobs"),parts:rows("parts"),invoices:rows("invoices"),quotations:rows("quotations"),deliveryChallans:rows("deliveryChallans"),purchases:rows("purchases"),company:{...base.company,...company}};
+  }
   async function readCloudRow() { const {data:row,error}=await cloudClient.from("saad_company_state").select("payload,revision,updated_by").eq("owner_id",cloudUser.id).maybeSingle();if(error)throw error;return row; }
   function applyCloudRow(row) { data=normalizeData(row.payload);cloudRevision=Number(row.revision)||1;cloudDirty=false;saveLocal();render();setCloudStatus(`● Online database synced · ${cloudUser.email||"company account"}`,"online"); }
   async function activateCloudUser(user) {
