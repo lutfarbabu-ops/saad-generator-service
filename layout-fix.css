@@ -108,3 +108,30 @@
 }
 
 
+/* Purchase page visual finish and row controls at the table edge. */
+.purchase-page{padding:14px;border-radius:18px;min-height:calc(100vh - var(--global-header-height) - 24px);background:linear-gradient(135deg,#eaf8ef 0%,#d9f2e1 48%,#e8f5d8 100%)}
+.purchase-entry-layout{display:grid;grid-template-columns:minmax(0,1fr) 28px;align-items:stretch;gap:7px}
+.purchase-table-scroll{min-width:0}
+.purchase-row-controls{flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0}
+.purchase-row-controls button{width:24px;height:24px;min-height:24px;border-radius:6px;font-size:16px;line-height:1}
+@media(max-width:760px){
+ .purchase-page{padding:10px;border-radius:14px}
+ .purchase-entry-layout{grid-template-columns:minmax(0,1fr) 26px;gap:5px}
+ .purchase-row-controls button{width:23px;height:23px;min-height:23px}
+}
+
+/* Fit all seven Purchase columns inside the page without horizontal scrolling. */
+.purchase-entry-layout{grid-template-columns:minmax(0,1fr) 26px}
+.purchase-table-scroll{width:100%;overflow:hidden}
+.purchase-item-table{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse}
+.purchase-item-table th,.purchase-item-table td{padding:3px 4px}
+.purchase-item-table th{font-size:11px;line-height:1.1;white-space:normal}
+.purchase-item-table td input{width:100%;min-width:0!important;height:31px;min-height:31px;padding:3px 4px;font-size:11px}
+.purchase-item-table th:nth-child(1){width:5%}.purchase-item-table th:nth-child(2){width:23%}.purchase-item-table th:nth-child(3){width:13%}.purchase-item-table th:nth-child(4){width:9%}.purchase-item-table th:nth-child(5){width:8%}.purchase-item-table th:nth-child(6){width:11%}.purchase-item-table th:nth-child(7){width:31%}
+@media(max-width:760px){
+ .purchase-entry-layout{grid-template-columns:minmax(0,1fr) 25px}
+ .purchase-item-table th,.purchase-item-table td{padding:2px 2px}
+ .purchase-item-table th{font-size:9px}
+ .purchase-item-table td input{height:27px;min-height:27px;padding:2px;font-size:9px}
+}
+
