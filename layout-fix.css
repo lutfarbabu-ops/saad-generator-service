@@ -82,6 +82,8 @@
 .purchase-page .purchase-history{margin-top:0}
 .purchase-page .panel-head{padding:7px 10px}
 @media(max-width:760px){
+ .customer-directory-form{width:100%;min-width:0}
+ .customer-directory-saved{padding:10px}
  .purchase-toolbar{align-items:stretch;flex-direction:column}
  .purchase-tabs{display:grid;grid-template-columns:1fr 1fr}
  .purchase-tab-btn{justify-content:center}
@@ -150,6 +152,10 @@
 .customer-documents-table{min-width:900px!important}
 .customer-documents-table td{white-space:normal;overflow-wrap:anywhere}
 .customer-suggestions{max-height:190px}
+.customer-directory-heading{margin-bottom:14px}
+.customer-directory-form{width:42%;min-width:340px;margin-bottom:22px}
+.customer-directory-saved{border:1px solid #abc8ae;border-radius:12px;padding:14px;background:rgba(255,255,255,.28)}
+.customer-directory-saved .table-panel{border:1px solid #a9c4ad;border-radius:9px}
 @media(max-width:760px){
  .purchase-entry-layout{grid-template-columns:minmax(0,1fr) 25px}
  .purchase-item-table th,.purchase-item-table td{padding:2px 2px}
