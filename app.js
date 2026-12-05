@@ -14,7 +14,7 @@
   try { const storedProfile=JSON.parse(localStorage.getItem(USER_PROFILE_KEY)||"{}");userProfile=storedProfile&&typeof storedProfile==="object"?storedProfile:{}; } catch { userProfile = {}; }
   let deferredInstallPrompt = null;
   let currentPage = "dashboard";
-  let purchaseView = "entry";
+  let purchaseView = "home";
   let purchaseSearch = "";
   let globalFilter = "";
   let costVisible = false;
@@ -104,7 +104,7 @@
     form.addEventListener("submit",async event=>{event.preventDefault();const updatedName=form.querySelector('[name="name"]').value.trim();if(!updatedName)return;try{if(cloudClient&&cloudUser){const result=await cloudClient.auth.updateUser({data:{full_name:updatedName,avatar_url:photo}});if(result.error)throw result.error;if(result.data.user)cloudUser=result.data.user;}userProfile={name:updatedName,photo};localStorage.setItem(USER_PROFILE_KEY,JSON.stringify(userProfile));modalRoot.innerHTML="";updateHeaderIdentity();notify("ইউজার প্রোফাইল সংরক্ষিত");}catch(error){notify(error.message||"প্রোফাইল সংরক্ষণ করা যায়নি");}});
   }
   function nextNumber(kind, list, prefix) { const n = list.length + 1; return `${prefix}-${new Date().getFullYear()}-${String(n).padStart(4, "0")}`; }
-  function nav(page) { if(currentPage==="purchases"&&page!=="purchases")purchasePagePrefill=null;if(page==="purchases"){purchaseView="entry";purchaseSearch="";}currentPage = page; document.querySelectorAll(".nav-link[data-page]").forEach((button) => button.classList.toggle("active", button.dataset.page === page));const crumb=document.getElementById("crumb-page");if(crumb)crumb.textContent=titleMap[page];document.getElementById("sidebar").classList.remove("open");render(); }
+  function nav(page) { if(currentPage==="purchases"&&page!=="purchases")purchasePagePrefill=null;if(page==="purchases"){purchaseView="home";purchaseSearch="";}currentPage = page; document.querySelectorAll(".nav-link[data-page]").forEach((button) => button.classList.toggle("active", button.dataset.page === page));const crumb=document.getElementById("crumb-page");if(crumb)crumb.textContent=titleMap[page];document.getElementById("sidebar").classList.remove("open");render(); }
   function pageHead(title, subtitle, action = "") { return `<div class="page-heading"><div><div class="eyebrow">${esc(data.company.name||"SAAD ENGINEERING")} · MAIN DEPARTMENT</div><h1>${title}</h1><p>${subtitle}</p></div><div class="heading-actions">${action}</div></div>`; }
   function badge(status) { return `<span class="badge ${statusClass(status)}">${esc(statusLabel[status] || status || "Open")}</span>`; }
   function noRows(text, action = "") { return `<div class="empty-state"><div class="empty-icon">⚙</div><div>${text}</div>${action ? `<div style="margin-top:14px">${action}</div>` : ""}</div>`; }
@@ -179,11 +179,12 @@
     const formItems=purchasePagePrefill?.items?.length?purchasePagePrefill.items:[{name:"",partNo:"",unit:"",qty:1,rate:0,remarks:""}];
     const value=rows.reduce((sum,p)=>sum+purchaseItems(p).reduce((s,item)=>s+Number(item.qty||0)*Number((item.rate??item.cost)||0),0),0);
     const units=rows.reduce((sum,p)=>sum+purchaseItems(p).reduce((s,item)=>s+Number(item.qty||0),0),0);
-    const heading=`<div class="page-heading purchase-entry-heading"><div><div class="eyebrow">${esc(data.company.name||"SAAD ENGINEERING")}</div><h1>Purchase</h1><p>নতুন purchase entry যোগ করুন অথবা আগের entry দেখুন।</p></div><button class="button" data-action="toggle-stock-cost">${costVisible?"🔓 মূল্য লুকান":"🔒 ক্রয়মূল্য খুলুন"}</button></div>`;
+    const heading=`<div class="page-heading purchase-entry-heading"><h1>Purchase</h1></div>`;
     const toolbar=`<div class="purchase-toolbar"><div class="purchase-tabs"><button class="purchase-tab-btn new-entry ${purchaseView==="entry"?"active":""}" type="button" data-action="purchase-new-entry"><span>✚</span> New Entry</button><button class="purchase-tab-btn entry-report ${purchaseView==="report"?"active":""}" type="button" data-action="purchase-entry-report"><span>▤</span> Entry Report</button></div><form class="purchase-search" id="purchase-search-form"><input id="purchase-search-input" type="search" value="${esc(purchaseSearch)}" placeholder="Document No, Supplier বা Product খুঁজুন" aria-label="Search purchases"><button type="submit"><span>⌕</span> Search</button></form></div>`;
     const entry=`<form id="record-form" class="purchase-page-form purchase-paper" data-kind="purchase"><div class="purchase-document-grid"><div class="field"><label for="f-number">Document No</label><input id="f-number" name="number" value="${esc(purchasePagePrefill?.number||nextPurchaseNumber())}" readonly></div><div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" value="${esc(purchasePagePrefill?.date||today())}"></div><div class="field"><label for="f-supplier">Supplier Name</label><div class="autocomplete-wrap"><input id="f-supplier" name="supplier" value="${esc(purchasePagePrefill?.supplier||"")}" placeholder="Supplier name লিখুন" autocomplete="off"><div class="autocomplete-list supplier-suggestions" hidden></div></div></div><div class="field"><label for="f-supplierAddress">Supplier Address</label><input id="f-supplierAddress" name="supplierAddress" value="${esc(purchasePagePrefill?.supplierAddress||"")}" placeholder="Supplier address"></div></div><div class="purchase-entry-layout"><div class="purchase-table-scroll"><table class="purchase-item-table"><thead><tr><th>SL</th><th>Product Name</th><th>Part No</th><th>Unit</th><th>QTY</th><th>Rate</th><th>Remarks</th></tr></thead><tbody class="item-rows">${formItems.map((item,index)=>purchaseTableRowHtml(item,index)).join("")}</tbody><tfoot><tr><td colspan="4" class="purchase-total-label">Total</td><td id="purchase-total-qty">${formItems.reduce((sum,item)=>sum+Number(item.qty||0),0)}</td><td id="purchase-total-amount">${money(formItems.reduce((sum,item)=>sum+Number(item.qty||0)*Number(item.rate||0),0))}</td><td></td></tr></tfoot></table></div><div class="purchase-row-controls"><button class="purchase-row-add" type="button" data-action="add-item-row" data-kind="purchase" title="Add row" aria-label="Add row">＋</button><button class="purchase-row-remove" type="button" data-action="remove-last-item-row" title="Remove last row" aria-label="Remove last row">−</button></div></div><div class="purchase-save-row"><button class="button primary" type="submit">✓ Save Purchase</button></div></form>`;
     const report=rows.length?`<section class="purchase-history purchase-paper"><div class="panel-head"><div><h2>Entry Report</h2><p>${rows.length} entries · ${units} items received · ${costVisible?money(value):"••••••"}</p></div></div><div class="table-panel"><div class="table-scroll"><table class="data-table"><thead><tr><th>বাছাই</th><th>Document No</th><th>Supplier</th><th>Date</th><th>Items received</th><th>Purchase value</th></tr></thead><tbody>${rows.map(p=>{const items=purchaseItems(p),amount=items.reduce((s,x)=>s+Number(x.qty||0)*Number((x.rate??x.cost)||0),0);return `<tr><td><input type="radio" name="purchase-selection" value="${esc(p.id)}" ${selectedPurchaseId===p.id?"checked":""} aria-label="Select purchase ${esc(p.number)}"></td><td><div class="cell-title">${esc(p.number)}</div></td><td>${esc(p.supplier||"—")}<div class="cell-sub">${esc(p.supplierAddress||"")}</div></td><td>${esc(p.date||"—")}</td><td>${items.map(x=>`${esc(x.name)} · ${Number(x.qty)||0} ${esc(x.unit||"")}`).join("<br>")}</td><td><strong>${costVisible?money(amount):"••••"}</strong></td></tr>`;}).join("")}</tbody></table></div></div><div class="purchase-history-actions"><button type="button" class="button danger" data-action="delete-selected-purchase" ${selectedPurchaseId?"":"disabled"}>🗑 ডিলিট</button></div></section>`:noRows(query?"কোনো matching purchase entry নেই।":"এখনো purchase entry নেই।");
-    return `<div class="purchase-page">${heading}${toolbar}${purchaseView==="entry"?entry:report}</div>`;
+    const content=purchaseView==="entry"?entry:purchaseView==="report"?report:"";
+    return `<div class="purchase-page">${heading}${toolbar}${content}</div>`;
   }
   function nextPurchaseNumber() { return Math.max(20250,...data.purchases.map(p=>/^2025\d+$/.test(String(p.number))?Number(p.number):20250))+1; }
   const purchaseUnits=["Pc","Pound","Kg","Liter","Lbs","Lot","Unit","Set"];
@@ -274,7 +275,7 @@
     if(action==="new-part")showForm("part");if(action==="edit-part")showForm("part",byId(data.parts,record));
     if(action==="new-invoice")showForm("invoice");if(action==="job-invoice")showForm("invoice",{},byId(data.jobs,record));if(action==="invoice-stock"){const part=byId(data.parts,record);if(part)showForm("invoice",{items:[{name:part.name,partNo:part.sku||"",unit:part.unit||"pcs",qty:1,rate:Number(part.cost||0),partId:part.id}]});}
     if(action==="new-quotation")showForm("quotation");if(action==="edit-quotation")showForm("quotation",byId(data.quotations,record));
-    if(action==="new-challan")showForm("challan");if(action==="new-purchase"){purchaseView="entry";nav("purchases");return;}
+    if(action==="new-challan")showForm("challan");if(action==="new-purchase"){nav("purchases");purchaseView="entry";render();return;}
     if(action==="print-quotation")printBusinessDocument("quotation",byId(data.quotations,record));if(action==="print-challan")printBusinessDocument("challan",byId(data.deliveryChallans,record));
     if(action==="quote-invoice"){const q=byId(data.quotations,record);if(q)showForm("invoice",{...q,id:"",number:nextNumber("invoice",data.invoices,"INV"),status:"unpaid"});}
     if(action==="challan-delivered"){const c=byId(data.deliveryChallans,record);if(c){c.status="delivered";persist();render();notify("Delivery status updated");}}
@@ -296,7 +297,6 @@
   render();
   initializeCloud();
 })();
-
 
 
 
