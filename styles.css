@@ -130,8 +130,8 @@ body{background:radial-gradient(ellipse at 88% 0%,#fbffed 0,transparent 36%),lin
 .purchase-item-table tfoot td{border:1px solid #b9d0b4}
 
 /* Clear green surface behind the page content. */
-body,.app-shell{background:#c6e4c1}
-.main-area{background:linear-gradient(145deg,#d3ebce 0%,#b9dcb5 100%)}
+body,.app-shell,.main-area{background:#C6F59D}
 .page-wrap{background:transparent}
+
 
 
