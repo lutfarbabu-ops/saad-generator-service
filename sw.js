@@ -1,10 +1,10 @@
-const CACHE_NAME = "saad-engineering-app-v9";
+const CACHE_NAME = "saad-engineering-app-v10";
 const APP_FILES = [
   "./",
   "./index.html",
   "./styles.css",
-  "./layout-fix.css?v=20261205-12",
-  "./app.js?v=20261205-5",
+  "./layout-fix.css?v=20261205-13",
+  "./app.js?v=20261205-6",
   "./manifest.webmanifest",
   "./assets/saad-engineering-logo-transparent.png",
   "./assets/pwa-icon-192.png",
