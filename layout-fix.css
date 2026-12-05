@@ -128,26 +128,16 @@
 .purchase-item-table th{font-size:11px;line-height:1.1;white-space:normal}
 .purchase-item-table td input{width:100%;min-width:0!important;height:31px;min-height:31px;padding:3px 4px;font-size:11px}
 .purchase-item-table th:nth-child(1){width:5%}.purchase-item-table th:nth-child(2){width:23%}.purchase-item-table th:nth-child(3){width:13%}.purchase-item-table th:nth-child(4){width:9%}.purchase-item-table th:nth-child(5){width:8%}.purchase-item-table th:nth-child(6){width:11%}.purchase-item-table th:nth-child(7){width:31%}
-@media(max-width:760px){
- .purchase-entry-layout{grid-template-columns:minmax(0,1fr) 25px}
- .purchase-item-table th,.purchase-item-table td{padding:2px 2px}
- .purchase-item-table th{font-size:9px}
- .purchase-item-table td input{height:27px;min-height:27px;padding:2px;font-size:9px}
-}
-
-
-/* Distinct Purchase toolbar button colors. */
 .purchase-tabs .new-entry{background:#286bc2;border-color:#286bc2;color:#fff;box-shadow:0 3px 8px #286bc226}
 .purchase-tabs .new-entry:hover{background:#205aa7;border-color:#205aa7}
 .purchase-tabs .entry-report{background:#e5f6ed;border-color:#a9ddc1;color:#14734d}
 .purchase-tabs .entry-report:hover{background:#d4efdf;border-color:#86cda7}
 .purchase-search button{background:#e99b18;border-color:#d98a0c;color:#fff;box-shadow:0 3px 8px #e99b1826}
 .purchase-search button:hover{background:#d8870c;border-color:#c77b08}
-
 .stock-subnav{margin-left:13px;width:calc(100% - 13px);font-size:13px}
 .stock-subnav .nav-icon{font-size:15px;width:18px}
 .customer-record-form{padding:20px;margin-bottom:24px;background:#fbfff8;border:1px solid #d6e7d2;border-radius:14px;box-shadow:0 8px 24px rgba(18,42,28,.06)}
-.customer-record-form .form-grid{gap:8px 16px}
+.customer-record-form .form-grid{grid-template-columns:minmax(0,1fr);gap:2px 0}
 .customer-record-form .field{min-width:0}
 .customer-record-form .field input{background:#fff;border-color:#d7e5d4}
 .customer-save-row{display:flex;justify-content:flex-end;margin-top:8px}
@@ -160,3 +150,10 @@
 .customer-documents-table{min-width:900px!important}
 .customer-documents-table td{white-space:normal;overflow-wrap:anywhere}
 .customer-suggestions{max-height:190px}
+@media(max-width:760px){
+ .purchase-entry-layout{grid-template-columns:minmax(0,1fr) 25px}
+ .purchase-item-table th,.purchase-item-table td{padding:2px 2px}
+ .purchase-item-table th{font-size:9px}
+ .purchase-item-table td input{height:27px;min-height:27px;padding:2px;font-size:9px}
+}
+
