@@ -36,3 +36,11 @@
   .main-area{min-height:calc(100vh - var(--global-header-height))}
 }
 
+@media(max-width:720px){
+  .topbar{flex-wrap:wrap!important;justify-content:flex-start!important;align-content:center!important}
+  .mobile-menu{position:absolute!important;left:9px!important;top:9px!important;width:28px!important;height:28px!important}
+  .topbar-company{flex:0 0 100%!important;max-width:100%!important;padding-left:38px;height:50px}
+  .top-actions{flex:0 0 100%!important;width:100%!important;max-width:100%;height:48px;margin:0!important;justify-content:flex-end!important}
+  .header-user{width:100%;justify-content:flex-end}
+}
+
