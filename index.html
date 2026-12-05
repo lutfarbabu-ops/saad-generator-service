@@ -3,9 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#142237" />
+    <meta name="theme-color" content="#4F9BF7" />
     <meta name="description" content="SAAD ENGINEERING quotation, invoice, delivery challan, purchase and stock software" />
     <title>SAAD ENGINEERING · Business Desk</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/pwa-icon-192.png" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -47,11 +49,24 @@
       <main class="main-area">
         <header class="topbar">
           <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+          <div class="topbar-company">
+            <img id="topbar-company-logo" src="./assets/saad-engineering-logo-transparent.png" alt="SAAD ENGINEERING logo" />
+            <span><strong id="topbar-company-name">SAAD ENGINEERING</strong><small id="topbar-company-address">কোম্পানির ঠিকানা যোগ করুন</small></span>
+          </div>
           <div class="crumb"><span>SAAD ENGINEERING</span><b>/</b><strong id="crumb-page">Overview</strong></div>
           <div class="top-actions">
             <label class="global-search"><span>⌕</span><input id="global-search" placeholder="Search quotations, invoices..." aria-label="Search" /><kbd>⌘ K</kbd></label>
             <button class="icon-button" id="export-quick" title="Export backup" aria-label="Export backup">⇩</button>
-            <div class="user-badge" title="SAAD ENGINEERING">SE</div>
+            <div class="header-user">
+              <button class="user-identity" id="profile-open" type="button" data-action="open-user-profile" aria-label="Edit user profile">
+                <span class="user-avatar" id="user-avatar">SE</span>
+                <span class="user-name" id="user-name">SAAD USER</span>
+              </button>
+              <div class="header-user-buttons">
+                <button class="button app-install-button" id="app-install" type="button" data-action="install-app">App Install</button>
+                <button class="button logout-button" type="button" data-action="cloud-signout">Logout</button>
+              </div>
+            </div>
           </div>
         </header>
         <section class="page-wrap" id="page-content" aria-live="polite"></section>

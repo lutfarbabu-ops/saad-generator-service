@@ -82,6 +82,36 @@ body{background:radial-gradient(ellipse at 88% 0%,#fff9e9 0,transparent 34%),lin
 .purchase-delete-dialog .modal-body p:last-child{margin-bottom:0}
 .purchase-delete-dialog .modal-foot .button.danger{background:#b93d35;border-color:#a7352e;color:#fff;font-weight:700}
 .purchase-delete-dialog .modal-foot .button.danger:hover{background:#a92f28}
+
+/* Branded header, editable profile and PWA controls. */
+.topbar{background:#4F9BF7!important;border-bottom-color:#3884e0;gap:14px}
+.topbar-company{display:flex;align-items:center;gap:9px;flex:0 1 235px;min-width:155px;overflow:hidden}
+.topbar-company img{width:40px;height:40px;flex:none;object-fit:contain;background:#fff;border:1px solid #ffffffaa;border-radius:10px;padding:2px}
+.topbar-company>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.topbar-company strong{font-size:13px;line-height:1.1;color:#10243e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-company small{font-size:11px;color:#183857;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.topbar .crumb{flex:none;color:#183857}.topbar .crumb b{color:#376eaa}.topbar .crumb strong{color:#10243e}
+.top-actions{flex:1;min-width:0;gap:9px}
+.topbar .global-search{flex:0 1 230px;background:#ffffffdf;border-color:#ffffffaa}
+.topbar .icon-button{flex:none;background:#ffffffdb;border-color:#ffffffa8;color:#183857}
+.header-user{display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex:none}
+.user-identity{display:flex;align-items:center;gap:8px;padding:0;border:0;background:transparent;color:#10243e;font:inherit;cursor:pointer;text-align:left}
+.user-identity:hover .user-name{text-decoration:underline}
+.user-avatar{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#142237;color:#f5d16a;font-size:11px;font-weight:800;border:2px solid #ffffffbd;box-shadow:0 2px 6px #14355935}
+.user-avatar img{width:100%;height:100%;object-fit:cover}
+.user-name{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:800}
+.header-user-buttons{display:flex;gap:5px;padding-left:42px}
+.header-user-buttons .button{height:27px;min-height:27px;padding:3px 8px;border-color:#ffffffbb;background:#ffffffde;color:#102d4b;font-size:11px;font-weight:800;box-shadow:none}
+.header-user-buttons .app-install-button{background:#123c68;border-color:#123c68;color:#fff}
+.header-user-buttons .logout-button{background:#fff4f3;border-color:#e9b5ae;color:#8e2e27}
+.profile-dialog{width:min(470px,100%)}
+.profile-photo-preview{width:72px;height:72px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#142237;color:#f5d16a;font-weight:800;margin:4px auto 16px;border:3px solid #d9e8f9}
+.profile-photo-preview img{width:100%;height:100%;object-fit:cover}
+.profile-file{width:100%;padding:9px;border:1px dashed #cbd6dc;border-radius:8px;background:#fbfff9;color:#617187;font:12px inherit}
+.install-help-list{padding-left:22px;color:#536479;line-height:1.8}
+@media(max-width:1180px){.topbar .crumb{display:none}.topbar-company{flex:0 1 215px}.topbar .global-search{flex-basis:190px}}
+@media(max-width:860px){.topbar-company{flex:1 1 190px}.topbar .global-search{flex-basis:170px}.topbar #export-quick{display:none}}
+@media(max-width:720px){.topbar{height:auto;min-height:60px;flex-wrap:wrap;padding:8px 12px;gap:7px}.topbar-company{flex:1;min-width:0}.topbar-company img{width:36px;height:36px}.topbar-company small{max-width:185px}.top-actions{width:100%;flex:none;justify-content:space-between;gap:6px}.topbar .global-search{width:38px;flex:none}.header-user{margin-left:auto;flex-direction:column;align-items:flex-start;gap:4px}.header-user-buttons{padding-left:35px}.user-identity{gap:5px}.user-avatar{width:30px;height:30px}.user-name{max-width:90px}.header-user-buttons .button{height:29px;min-height:29px;padding:4px 7px}.topbar .icon-button{display:none}}
 .autocomplete-wrap{position:relative}
 .autocomplete-list{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;max-height:220px;overflow:auto;padding:5px;background:#fff;border:1px solid #d6e5d2;border-radius:9px;box-shadow:0 10px 25px rgba(17,42,29,.16)}
 .autocomplete-list[hidden]{display:none}
@@ -132,6 +162,7 @@ body{background:radial-gradient(ellipse at 88% 0%,#fbffed 0,transparent 36%),lin
 /* Clear green surface behind the page content. */
 body,.app-shell,.main-area{background:#C6F59D}
 .page-wrap{background:transparent}
+
 
 
 

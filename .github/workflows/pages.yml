@@ -30,7 +30,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p dist
-          cp index.html app.js styles.css supabase-config.js dist/
+          cp index.html app.js styles.css supabase-config.js manifest.webmanifest sw.js dist/
           cp -R assets dist/
           touch dist/.nojekyll
       - name: Upload site artifact
