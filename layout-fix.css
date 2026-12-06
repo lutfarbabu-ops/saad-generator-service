@@ -372,3 +372,8 @@
 .product-photo-preview-close{position:absolute;top:8px;right:8px;z-index:3;width:32px;height:32px;border:0;border-radius:50%;background:rgba(12,29,46,.65);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 .product-photo-preview-panel>iframe{display:block;width:100%;height:68vh;border:0;background:transparent}
 @media(max-width:560px){.product-photo-open-image{max-height:64vh}.product-photo-preview-code{font-size:13px}.product-photo-preview-close{top:5px;right:5px}}
+
+/* Enlarge the opened Product Photo preview while keeping the full image visible. */
+.product-photo-image-stage{width:100%;max-width:100%}
+.product-photo-open-image{width:100%;height:78vh;max-height:78vh;object-fit:contain}
+@media(max-width:560px){.product-photo-open-image{height:72vh;max-height:72vh}}
