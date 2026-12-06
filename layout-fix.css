@@ -223,3 +223,24 @@
 .customer-document-delete-button:hover{background:transparent!important;text-decoration:underline}
 .customer-documents-table{border-collapse:collapse!important;border:1px solid #a9c8ac!important}
 .customer-documents-table th,.customer-documents-table td{border:1px solid #b9cdbb!important}
+
+/* Keep the full saved Customer P.O./Documents table inside the page width. */
+.customer-document-table-layout{grid-template-columns:minmax(0,1fr) 66px;gap:6px;min-width:0}
+.customer-document-table-layout .table-panel,.customer-document-table-layout .table-scroll{min-width:0;max-width:100%;overflow-x:hidden!important}
+.customer-documents-table{width:100%!important;min-width:0!important;table-layout:fixed!important;font-size:9px!important}
+.customer-documents-table th,.customer-documents-table td{padding:6px 3px!important;font-size:9px!important;line-height:1.25;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal}
+.customer-documents-table th:nth-child(1){width:7%}
+.customer-documents-table th:nth-child(2){width:10%}
+.customer-documents-table th:nth-child(3){width:14%}
+.customer-documents-table th:nth-child(4){width:16%}
+.customer-documents-table th:nth-child(5){width:12%}
+.customer-documents-table th:nth-child(6){width:12%}
+.customer-documents-table th:nth-child(7){width:12%}
+.customer-documents-table th:nth-child(8){width:17%}
+.customer-document-delete-header,.customer-document-delete-row{min-width:0}
+.customer-document-delete-button{font-size:9px!important}
+@media(max-width:560px){
+ .customer-document-table-layout{grid-template-columns:minmax(0,1fr) 54px;gap:3px}
+ .customer-documents-table th,.customer-documents-table td{padding:4px 2px!important;font-size:8px!important}
+ .customer-document-delete-button{font-size:8px!important}
+}
