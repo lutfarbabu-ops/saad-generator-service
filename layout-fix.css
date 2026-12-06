@@ -309,3 +309,21 @@
 .product-photo-file-preview span{font-size:36px}.product-photo-file-preview small{overflow-wrap:anywhere;padding:0 8px}
 .product-photo-record-table{border:1px solid #a9c8ac}
 @media(max-width:560px){.product-photo-form{padding:10px}.product-photo-fields .field{grid-template-columns:minmax(100px,32%) minmax(0,1fr);gap:7px}.product-photo-fields .field label{font-size:12px}.product-photo-actions{align-items:flex-end}.product-photo-upload-row .cell-sub{display:none}.product-photo-tab{flex:1;text-align:center;padding:7px}}
+
+/* Saved Product Photo table with delete actions outside its right edge. */
+.product-photo-table-layout{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:5px;align-items:stretch;min-width:0}
+.product-photo-table-layout .table-panel,.product-photo-table-layout .table-scroll{min-width:0;max-width:100%;overflow:hidden}
+.product-photo-delete-column{display:flex;flex-direction:column;min-width:0}
+.product-photo-delete-head{height:38px;flex:none}
+.product-photo-delete-row{min-height:39px;flex:1;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #e1eadf}
+.product-photo-delete-button{border:0;background:transparent;padding:4px 0;color:#a63737;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.product-photo-delete-button:hover{text-decoration:underline}
+.product-photo-record-table{width:100%;table-layout:fixed}
+.product-photo-record-table th,.product-photo-record-table td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.product-photo-record-table th,.product-photo-record-table td{height:39px;padding:5px 6px}
+.product-photo-record-table th:nth-child(1){width:26%}.product-photo-record-table th:nth-child(2){width:18%}.product-photo-record-table th:nth-child(3){width:25%}.product-photo-record-table th:nth-child(4){width:31%}
+.product-photo-preview-panel{margin-top:16px;border:1px solid #abc8ae;border-radius:12px;overflow:hidden;background:#fbfff8}
+.product-photo-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid #d7e5d4}
+.product-photo-preview-panel>img,.product-photo-preview-panel>iframe{display:block;width:100%;height:min(70vh,680px);border:0;background:#fff;object-fit:contain}
+.product-photo-preview-panel>img{height:auto;max-height:70vh}
+@media(max-width:560px){.product-photo-table-layout{grid-template-columns:minmax(0,1fr) 45px;gap:3px}.product-photo-delete-button{font-size:9px}.product-photo-record-table{font-size:10px}.product-photo-record-table th,.product-photo-record-table td{padding:4px 3px}.product-photo-preview-panel>img,.product-photo-preview-panel>iframe{height:60vh}}
