@@ -9,7 +9,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./assets/pwa-icon-192.png" />
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./layout-fix.css?v=20261206-21" />
+    <link rel="stylesheet" href="./layout-fix.css?v=20261206-22" />
   </head>
   <body>
     <section class="cloud-gate" id="cloud-gate" hidden>
@@ -30,7 +30,7 @@
         <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
         <div class="topbar-company">
           <img id="topbar-company-logo" src="./assets/saad-engineering-logo-transparent.png" alt="SAAD ENGINEERING logo" />
-          <span><strong id="topbar-company-name">SAAD ENGINEERING</strong><small id="topbar-company-address">ALL Kind of Generator, Transformer, Compressor, Automation Inverter/Basic Line Module PLC, HMI, VFD, HT &amp; LT Switchgear, PF Panel, (DB &amp; SDB), Metering Panel, Distribution Panel, BBT, Solar System Sales, Service &amp; Spare Parts Provider.</small></span>
+          <span><button id="topbar-company-name" class="topbar-company-name-button" type="button" data-action="edit-company-name" title="কোম্পানির নাম পরিবর্তন করুন">SAAD ENGINEERING</button><small id="topbar-company-address">ALL Kind of Generator, Transformer, Compressor, Automation Inverter/Basic Line Module PLC, HMI, VFD, HT &amp; LT Switchgear, PF Panel, (DB &amp; SDB), Metering Panel, Distribution Panel, BBT, Solar System Sales, Service &amp; Spare Parts Provider.</small></span>
         </div>
         <div class="top-actions">
           <div class="header-user">
@@ -54,6 +54,7 @@
             <button class="nav-link" data-page="challans"><span class="nav-icon">🚚</span>Delivery Challan</button>
             <button class="nav-link" data-page="purchases"><span class="nav-icon">⬡</span>Purchase</button>
             <button class="nav-link" data-page="stockReport"><span class="nav-icon">▥</span>Stock Report</button>
+            <button class="nav-link stock-subnav" data-page="productPhotos"><span class="nav-icon">▧</span>Product Photo</button>
             <button class="nav-link stock-subnav" data-page="customerDirectory"><span class="nav-icon">♙</span>Customer Name</button>
             <button class="nav-link stock-subnav" data-page="customerDocuments"><span class="nav-icon">▤</span>Customer P.O./Document</button>
           </nav>
@@ -72,7 +73,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./supabase-config.js"></script>
-    <script src="./app.js?v=20261206-12" defer></script>
+    <script src="./app.js?v=20261206-13" defer></script>
   </body>
 </html>
 
