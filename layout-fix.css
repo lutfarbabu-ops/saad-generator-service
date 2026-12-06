@@ -346,3 +346,12 @@
 .document-inline-foot{display:flex;justify-content:flex-end;margin-top:8px}
 .document-inline-foot .button{min-height:36px}
 @media(max-width:760px){.document-workspace{padding:10px}.document-inline-body{max-height:calc(100vh - 260px)}.document-inline-form{padding:10px}}
+
+/* Quotation, Invoice, Delivery Challan: labels on the left, inputs on the right. */
+.document-inline-body>.form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.document-inline-body .field:not(.item-editor){display:grid;grid-template-columns:minmax(150px,190px) minmax(0,1fr);align-items:center;gap:10px;margin:0}
+.document-inline-body .field:not(.item-editor)>label{margin:0;line-height:1.25}
+.document-inline-body .field:not(.item-editor)>input,.document-inline-body .field:not(.item-editor)>select,.document-inline-body .field:not(.item-editor)>textarea,.document-inline-body .field:not(.item-editor)>.autocomplete-wrap{width:100%;min-width:0}
+.document-inline-body .field:not(.item-editor)>textarea{min-height:64px}
+.document-inline-body .field.item-editor{display:block;margin:8px 0}
+@media(max-width:560px){.document-inline-body .field:not(.item-editor){grid-template-columns:minmax(105px,34%) minmax(0,1fr);gap:7px}.document-inline-body .field:not(.item-editor)>label{font-size:12px}}
