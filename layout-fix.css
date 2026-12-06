@@ -377,3 +377,9 @@
 .product-photo-image-stage{width:100%;max-width:100%}
 .product-photo-open-image{width:100%;height:78vh;max-height:78vh;object-fit:contain}
 @media(max-width:560px){.product-photo-open-image{height:72vh;max-height:72vh}}
+
+/* Keep the watermark inside the actual displayed image bounds. */
+.product-photo-image-stage{position:relative;width:fit-content;max-width:100%;height:auto;max-height:78vh;overflow:hidden;margin:0 auto;line-height:0;background:transparent}
+.product-photo-open-image{display:block;width:auto;height:auto;max-width:100%;max-height:78vh;object-fit:contain;margin:0;background:transparent}
+.product-photo-watermark{position:absolute;right:12px;bottom:12px;width:clamp(64px,14%,160px);height:auto;max-width:24%;max-height:22%;object-fit:contain;opacity:.58;filter:drop-shadow(0 1px 2px rgba(255,255,255,.5));pointer-events:none}
+@media(max-width:560px){.product-photo-image-stage,.product-photo-open-image{max-height:72vh}.product-photo-watermark{right:8px;bottom:8px;width:clamp(52px,16%,120px)}}
