@@ -355,3 +355,9 @@
 .document-inline-body .field:not(.item-editor)>textarea{min-height:64px}
 .document-inline-body .field.item-editor{display:block;margin:8px 0}
 @media(max-width:560px){.document-inline-body .field:not(.item-editor){grid-template-columns:minmax(105px,34%) minmax(0,1fr);gap:7px}.document-inline-body .field:not(.item-editor)>label{font-size:12px}}
+
+/* Customer profile and saved Subject suggestions in document forms. */
+.document-inline-body .customer-phone-field #customer-phone-control,.document-inline-body .customer-phone-field #customer-phone-control input,.document-inline-body .customer-phone-field #customer-phone-control select{width:100%;min-width:0}
+.document-inline-body .customer-phone-control select{height:36px;border:1px solid #b8d7c0;border-radius:8px;padding:5px 9px;background:#f6fbf7;color:#19344d;font:inherit}
+.document-inline-body .customer-suggestions,.document-inline-body .subject-suggestions{z-index:1000;max-height:220px;overflow:auto}
+.document-inline-body .autocomplete-wrap{position:relative}
