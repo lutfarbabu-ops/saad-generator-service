@@ -195,3 +195,22 @@
  #customer-document-form .field label{font-size:12px}
  #customer-document-form .field input{font-size:13px}
 }
+
+/* Customer P.O./Documents: keep each delete control outside the data table. */
+.customer-document-table-layout{display:grid;grid-template-columns:minmax(0,1fr) 88px;align-items:start;gap:8px}
+.customer-document-table-layout .table-panel{min-width:0}
+.customer-document-delete-column{padding-top:1px;display:flex;flex-direction:column;align-items:stretch}
+.customer-document-delete-header{height:38px;display:flex;align-items:center;justify-content:center;color:#77869a;background:#edf7e9;border:1px solid #d6e7d2;border-radius:8px 8px 0 0;font-size:10px;font-weight:700;text-transform:uppercase}
+.customer-document-delete-row{height:42px;display:flex;align-items:center;justify-content:center;border:1px solid #e4eee0;border-top:0;background:#fbfff8}
+.customer-document-delete-row:last-child{border-radius:0 0 8px 8px}
+.customer-document-delete-button{min-height:29px;padding:4px 6px;font-size:10px;white-space:nowrap;background:#fff1f1;border-color:#efc9c9;color:#a63737}
+.customer-document-delete-button:hover{background:#ffe5e5}
+.customer-document-delete-dialog{width:min(430px,100%)}
+.customer-document-delete-dialog .modal-body p{margin:0 0 10px;color:#4f5e6d;font-size:13px;line-height:1.6}
+.customer-document-delete-dialog .modal-foot{justify-content:flex-end}
+.customer-document-delete-dialog .button.danger{background:#c44747;border-color:#c44747;color:#fff}
+@media(max-width:560px){
+ .customer-document-table-layout{grid-template-columns:minmax(0,1fr) 78px;gap:5px}
+ .customer-document-delete-button{font-size:9px;padding:4px 3px}
+ .customer-document-delete-row{height:42px}
+}
