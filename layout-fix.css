@@ -177,3 +177,21 @@
 .customer-directory-table{width:100%;border-collapse:collapse!important;border:1px solid #a9c4ad!important}
 .customer-directory-table th,.customer-directory-table td{border:1px solid #b9cdbb!important}
 .customer-directory-table th:last-child,.customer-directory-table td:last-child{white-space:nowrap;min-width:96px}
+
+/* Customer P.O./Document: compact side-by-side fields and single-line saved table. */
+#customer-document-form{padding:12px 16px;margin-bottom:14px}
+#customer-document-form .form-grid{grid-template-columns:minmax(0,1fr);gap:4px 0}
+#customer-document-form .field{display:grid;grid-template-columns:minmax(130px,170px) minmax(0,1fr);align-items:center;gap:10px;margin:0 0 4px}
+#customer-document-form .field label{margin:0;line-height:1.25}
+#customer-document-form .autocomplete-wrap{min-width:0}
+#customer-document-form .field input{width:100%;min-width:0;height:34px;min-height:34px;padding:5px 9px}
+#customer-document-form .customer-document-upload-row{margin:5px 0 7px;gap:8px}
+#customer-document-form .customer-save-row{margin-top:4px}
+.customer-documents-table{width:100%;min-width:1000px!important}
+.customer-documents-table th,.customer-documents-table td{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal}
+@media(max-width:560px){
+ #customer-document-form{padding:10px}
+ #customer-document-form .field{grid-template-columns:minmax(105px,34%) minmax(0,1fr);gap:7px}
+ #customer-document-form .field label{font-size:12px}
+ #customer-document-form .field input{font-size:13px}
+}
