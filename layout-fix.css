@@ -244,3 +244,13 @@
  .customer-documents-table th,.customer-documents-table td{padding:4px 2px!important;font-size:8px!important}
  .customer-document-delete-button{font-size:8px!important}
 }
+
+/* Customer P.O. entry keyboard flow and larger, compact saved table. */
+.customer-document-table-layout{grid-template-columns:minmax(0,1fr) 52px;gap:5px}
+.customer-document-delete-button{font-size:9px!important}
+.customer-documents-table th,.customer-documents-table td{padding:6px 3px!important;font-size:11px!important}
+@media(max-width:560px){
+ .customer-document-table-layout{grid-template-columns:minmax(0,1fr) 46px;gap:3px}
+ .customer-documents-table th,.customer-documents-table td{padding:4px 2px!important;font-size:9px!important}
+ .customer-document-delete-button{font-size:8px!important}
+}
