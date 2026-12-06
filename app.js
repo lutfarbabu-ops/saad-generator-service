@@ -379,6 +379,17 @@
   if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
   document.getElementById("mobile-menu").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
   document.addEventListener("keydown",(event)=>{if(event.key==="Escape")modalRoot.innerHTML="";});
+  document.addEventListener("keydown",(event)=>{
+    if(event.key!=="Enter")return;
+    const form=event.target.closest?.("#customer-document-form");
+    if(!form)return;
+    const fields=[...form.querySelectorAll("#customer-poNumber,#customer-date,#customer-customerName,#customer-address,#customer-total-amount,#customer-received-amount")].filter(input=>!input.disabled&&!input.readOnly);
+    const currentIndex=fields.indexOf(event.target);
+    if(currentIndex<0)return;
+    event.preventDefault();
+    if(currentIndex===fields.length-1){form.requestSubmit();return;}
+    fields[currentIndex+1].focus();
+  });
   render();
   initializeCloud();
 })();
