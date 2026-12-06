@@ -264,3 +264,12 @@
 .product-photo-card img{display:block;width:100%;height:180px;object-fit:contain;background:#f2f8ee}
 .product-photo-card>div{padding:9px 11px;display:grid;gap:4px}
 .product-photo-card strong{font-size:14px}.product-photo-card small{font-size:12px;color:#66768a}
+
+/* Customer mobile numbers are entered and displayed on separate lines. */
+.customer-mobile-entry{display:grid;gap:6px;min-width:0}
+.customer-mobile-row{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;gap:6px}
+.customer-mobile-row .autocomplete-wrap{min-width:0}
+.customer-mobile-row-actions{display:flex;align-items:center;justify-content:center;gap:3px}
+.customer-mobile-control{width:28px;height:28px;min-height:28px;padding:0;border:1px solid #c8d9cc;border-radius:7px;background:#edf8ef;color:#197c5a;font-size:17px;line-height:1;cursor:pointer}
+.customer-mobile-control.remove{background:#fff1f1;border-color:#efcccc;color:#b64545}
+.customer-mobile-stack{display:grid;gap:2px;white-space:nowrap}
