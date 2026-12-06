@@ -273,3 +273,4 @@
 .customer-mobile-control{width:28px;height:28px;min-height:28px;padding:0;border:1px solid #c8d9cc;border-radius:7px;background:#edf8ef;color:#197c5a;font-size:17px;line-height:1;cursor:pointer}
 .customer-mobile-control.remove{background:#fff1f1;border-color:#efcccc;color:#b64545}
 .customer-mobile-stack{display:grid;gap:2px;white-space:nowrap}
+
