@@ -254,3 +254,13 @@
  .customer-documents-table th,.customer-documents-table td{padding:4px 2px!important;font-size:9px!important}
  .customer-document-delete-button{font-size:8px!important}
 }
+
+/* Customer names stay on one line; company title opens its editor. */
+.customer-directory-table th:first-child,.customer-directory-table td:first-child{white-space:nowrap!important;overflow-wrap:normal!important}
+.topbar-company-name-button{appearance:none;background:transparent;border:0;padding:0;margin:0;text-align:left;font:inherit;font-weight:800;font-size:inherit;line-height:inherit;color:inherit;white-space:nowrap;cursor:pointer}
+.topbar-company-name-button:hover{text-decoration:underline}
+.product-photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.product-photo-card{overflow:hidden;border:1px solid #d4e6d2;border-radius:12px;background:#fbfff8;box-shadow:0 4px 16px rgba(18,42,28,.06)}
+.product-photo-card img{display:block;width:100%;height:180px;object-fit:contain;background:#f2f8ee}
+.product-photo-card>div{padding:9px 11px;display:grid;gap:4px}
+.product-photo-card strong{font-size:14px}.product-photo-card small{font-size:12px;color:#66768a}
