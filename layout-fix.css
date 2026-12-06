@@ -327,3 +327,8 @@
 .product-photo-preview-panel>img,.product-photo-preview-panel>iframe{display:block;width:100%;height:min(70vh,680px);border:0;background:#fff;object-fit:contain}
 .product-photo-preview-panel>img{height:auto;max-height:70vh}
 @media(max-width:560px){.product-photo-table-layout{grid-template-columns:minmax(0,1fr) 45px;gap:3px}.product-photo-delete-button{font-size:9px}.product-photo-record-table{font-size:10px}.product-photo-record-table th,.product-photo-record-table td{padding:4px 3px}.product-photo-preview-panel>img,.product-photo-preview-panel>iframe{height:60vh}}
+
+/* Keep the opened photo or file preview visible without scrolling down. */
+.product-photo-preview-panel{margin:4px 0 12px}
+.product-photo-preview-panel>img{max-height:52vh}
+.product-photo-preview-panel>iframe{height:52vh}
