@@ -274,3 +274,15 @@
 .customer-mobile-control.remove{background:#fff1f1;border-color:#efcccc;color:#b64545}
 .customer-mobile-stack{display:grid;gap:2px;white-space:nowrap}
 
+
+/* Product Photo entry form and saved file list. */
+.product-photo-form{max-width:920px}
+.product-photo-form .form-grid{grid-template-columns:minmax(0,1fr);gap:7px}
+.product-photo-form textarea{width:100%;min-height:62px;padding:8px 10px;border:1px solid #d7e5d4;border-radius:9px;background:#fff;color:#19344d;font:inherit;resize:vertical}
+.product-photo-form .autocomplete-wrap{min-width:0}
+.product-photo-upload-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 0}
+.product-photo-records{margin-top:18px}
+.product-photo-record-table{width:100%;border-collapse:collapse}
+.product-photo-record-table th,.product-photo-record-table td{border:1px solid #b9cdbb;padding:8px;vertical-align:top}
+.product-photo-record-table td:nth-child(3){white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:560px){.product-photo-form{padding:10px}.product-photo-record-table{font-size:11px}.product-photo-record-table th,.product-photo-record-table td{padding:5px 3px}}
