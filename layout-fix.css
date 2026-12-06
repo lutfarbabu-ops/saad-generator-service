@@ -214,3 +214,12 @@
  .customer-document-delete-button{font-size:9px;padding:4px 3px}
  .customer-document-delete-row{height:42px}
 }
+
+/* Customer P.O./Documents: text-only delete controls and full cell borders. */
+.customer-document-delete-column{background:transparent}
+.customer-document-delete-header{background:transparent;border:0;color:#77869a}
+.customer-document-delete-row{background:transparent;border:0}
+.customer-document-delete-button{min-height:0;padding:3px 0;background:transparent!important;border:0!important;box-shadow:none!important;color:#a63737;font-weight:700}
+.customer-document-delete-button:hover{background:transparent!important;text-decoration:underline}
+.customer-documents-table{border-collapse:collapse!important;border:1px solid #a9c8ac!important}
+.customer-documents-table th,.customer-documents-table td{border:1px solid #b9cdbb!important}
