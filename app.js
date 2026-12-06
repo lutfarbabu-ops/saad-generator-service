@@ -357,7 +357,7 @@
   function downloadBackup() { const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`saad-engineering-backup-${today()}.json`;a.click();URL.revokeObjectURL(a.href);notify("Backup downloaded"); }
   function importBackup(file) { const reader=new FileReader();reader.onload=()=>{try{const imported=JSON.parse(reader.result);if(!imported||!Array.isArray(imported.jobs)||!Array.isArray(imported.customers))throw new Error("Invalid");data={...blankData(),...imported};persist();render();notify("Backup restored");}catch{notify("Backup file could not be read");}};reader.readAsText(file); }
   document.addEventListener("click",(event)=>{const page=event.target.closest("[data-page]");if(page){nav(page.dataset.page);return;}const buttonEl=event.target.closest("[data-action]");if(!buttonEl)return;const action=buttonEl.dataset.action;const record=buttonEl.dataset.id;
-    if(action==="product-photo-entry"){productPhotoView="entry";render();return;}
+    if(action==="product-photo-entry"){productPhotoEditingId=null;productPhotoView="entry";render();return;}
     if(action==="product-photo-list"){productPhotoEditingId=null;productPhotoView="photo";render();return;}
     if(action==="edit-product-photo"){productPhotoEditingId=record;productPhotoView="entry";render();return;}
     if(action==="select-saved-subject"){const input=buttonEl.closest(".autocomplete-wrap")?.querySelector("input[name=subject]");if(input)input.value=buttonEl.dataset.value||"";buttonEl.closest(".autocomplete-list")?.setAttribute("hidden","");return;}
