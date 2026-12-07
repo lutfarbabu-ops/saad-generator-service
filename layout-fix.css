@@ -412,3 +412,14 @@
 
 /* Item rows have no per-line photo upload; leave room for remove action only. */
 .item-grid-head,.item-row{grid-template-columns:40px minmax(145px,2fr) minmax(90px,.9fr) minmax(70px,.7fr) minmax(72px,.7fr) minmax(105px,1fr) 32px;min-width:600px}
+
+/* Entry Report delete controls sit outside the table and align with each record. */
+.entry-report-delete-layout{display:grid;grid-template-columns:minmax(0,1fr) 62px;align-items:stretch;gap:6px;min-width:0}
+.entry-report-delete-layout>.table-panel{min-width:0}
+.entry-report-delete-column{display:flex;flex-direction:column;min-width:0}
+.entry-report-delete-head{height:40px;min-height:40px;flex:0 0 auto}
+.entry-report-delete-row{min-height:42px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;border-bottom:1px solid #e5eee4}
+.entry-report-delete-button{border:0;background:transparent!important;box-shadow:none!important;padding:3px 0;color:#a63737;font:700 11px inherit;cursor:pointer;white-space:nowrap}
+.entry-report-delete-button:hover{text-decoration:underline}
+.entry-report-delete-layout .table-panel .table-scroll{min-width:0}
+@media(max-width:600px){.entry-report-delete-layout{grid-template-columns:minmax(0,1fr) 50px;gap:3px}.entry-report-delete-button{font-size:9px}}
