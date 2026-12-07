@@ -404,3 +404,8 @@
 .item-editor .item-product-name-wrap{z-index:2}
 .item-editor .item-product-name-wrap:focus-within{z-index:50}
 .item-editor .item-product-suggestions{z-index:1200}
+
+/* Unit inputs in document item rows support number plus unit suffix suggestions. */
+.item-row>.document-unit-wrap{width:100%;min-width:0;position:relative}
+.document-unit-wrap>input{width:100%;min-width:0}
+.document-unit-wrap .unit-suggestions{z-index:1200;max-height:220px;overflow:auto}
