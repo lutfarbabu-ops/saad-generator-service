@@ -398,3 +398,9 @@
 .item-product-name-wrap{width:100%;min-width:0;position:relative}
 .item-product-name-wrap>input{width:100%;min-width:0}
 .item-product-suggestions{z-index:1100;max-height:220px;overflow:auto}
+
+/* Keep Product Name suggestion menus visible above item rows. */
+.item-editor .item-rows{overflow:visible}
+.item-editor .item-product-name-wrap{z-index:2}
+.item-editor .item-product-name-wrap:focus-within{z-index:50}
+.item-editor .item-product-suggestions{z-index:1200}
