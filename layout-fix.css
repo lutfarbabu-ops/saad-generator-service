@@ -409,3 +409,6 @@
 .item-row>.document-unit-wrap{width:100%;min-width:0;position:relative}
 .document-unit-wrap>input{width:100%;min-width:0}
 .document-unit-wrap .unit-suggestions{z-index:1200;max-height:220px;overflow:auto}
+
+/* Item rows have no per-line photo upload; leave room for remove action only. */
+.item-grid-head,.item-row{grid-template-columns:40px minmax(145px,2fr) minmax(90px,.9fr) minmax(70px,.7fr) minmax(72px,.7fr) minmax(105px,1fr) 32px;min-width:600px}
