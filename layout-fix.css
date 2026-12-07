@@ -387,3 +387,9 @@
 /* Product names in the saved Product Photo table open their entry for editing. */
 .product-photo-name-edit{display:inline;border:0;background:transparent;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .product-photo-name-edit:hover{color:#176b50;text-decoration:underline}
+
+/* Document item editor: serial first, product name second, English labels. */
+.item-grid-head,.item-row{grid-template-columns:40px minmax(145px,2fr) minmax(90px,.9fr) minmax(70px,.7fr) minmax(72px,.7fr) minmax(105px,1fr) 32px 32px;min-width:640px}
+.item-grid-head>span:first-child,.item-serial{display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
+.item-serial{height:36px;color:#52677b;font-weight:600;font-size:12px}
+.item-grid-head{color:#536a80;text-transform:none}
